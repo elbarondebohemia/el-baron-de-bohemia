@@ -444,14 +444,14 @@ function tarjetaMedia(it, icono){
   /* YouTube: se muestra la miniatura y el reproductor se carga solo al tocarla */
   else if(yt)  cuerpo = `<button class="slot yt" data-yt="${yt}" aria-label="Reproducir ${esc(it.titulo)}">${portada}<span class="play">▶</span></button>`;
   const link = (it.enlace && !yt) ? `<a class="ver" href="${esc(it.enlace)}" target="_blank" rel="noopener">Ver publicación ↗</a>` : '';
-  return `<div class="media-card">${cuerpo}<div class="info"><h4>${esc(it.titulo)}</h4><p>${esc(it.detalle||'')}</p>${link}</div></div>`;
+  return `<div class="media-card" data-i="${it._i ?? ''}">${cuerpo}<div class="info"><h4>${esc(it.titulo)}</h4><p>${esc(it.detalle||'')}</p>${link}</div></div>`;
 }
 let mediaActiva = "canciones", generoActivo = "Todas";
 function pintarMedia(M){
   const sec = SECCIONES_MEDIA.find(m => m.id===mediaActiva);
   crearTabs($('#media-tabs'), SECCIONES_MEDIA, mediaActiva, id => { mediaActiva=id; generoActivo="Todas"; pintarMedia(M); },
     t => (M[t.id] || []).length || '');
-  let items = M[sec.id] || [];
+  let items = (M[sec.id] || []).map((it, i) => ({...it, _i: i}));
   /* filtro por género (solo si los elementos tienen género) */
   const generos = [...new Set(items.map(it => it.genero).filter(Boolean))];
   let filtro = '';
@@ -506,12 +506,13 @@ function pintarRep(R){
   crearTabs($('#rep-tabs'), tabs, repActivo, id => { repActivo=id; pintarRep(R); }, t => t.canciones.length);
   const q = norm($('#buscar').value.trim());
   let html = '', hallados = 0;
+  grupos.forEach((g, gi) => g.gi = gi);
   for(const g of grupos.filter(g => repActivo==="todos" || g.id===repActivo)){
     const items = g.canciones.map((c,i)=>({c,n:i+1})).filter(x => !q || norm(x.c).includes(q));
-    if(!items.length) continue;
-    hallados += items.length;
-    html += `<div class="rep-grupo"><div class="rep-head"><h3>${esc(g.nombre)}</h3><span>${items.length} ${items.length===1?'CANCIÓN':'CANCIONES'}</span></div>
-      <ol class="canciones">${items.map(x=>`<li><em>${x.n}</em>${esc(x.c)}</li>`).join('')}</ol></div>`;
+    if(!items.length && !document.body.classList.contains('editando')) continue;
+    hallados += items.length || 1;
+    html += `<div class="rep-grupo" data-g="${g.gi}"><div class="rep-head"><h3>${esc(g.nombre)}</h3><span>${items.length} ${items.length===1?'CANCIÓN':'CANCIONES'}</span></div>
+      <ol class="canciones">${items.map(x=>`<li data-i="${x.n-1}"><em>${x.n}</em><span class="nombre">${esc(x.c)}</span></li>`).join('')}</ol></div>`;
   }
   $('#rep-lista').innerHTML = hallados ? html
     : `<p class="vacio">No encontramos “${esc($('#buscar').value)}” en el repertorio. ¡Puedes pedirla como complacencia especial!</p>`;
@@ -528,6 +529,11 @@ Promise.all([cargar('sitio'), cargar('multimedia'), cargar('repertorio')])
     pintarMedia(M);
     pintarRep(R);
     $('#buscar').addEventListener('input', () => pintarRep(R));
+    /* modo edición visual: /admin lleva a esta página con ?editar */
+    window.BB = { S, M, R, pintarSitio, pintarMedia, pintarRep, SECCIONES_MEDIA, youtubeId, slug, esc };
+    if(new URLSearchParams(location.search).has('editar')){
+      const s = document.createElement('script'); s.src = 'admin/editor.js?v=' + Date.now(); document.body.appendChild(s);
+    }
   })
   .catch(() => {
     $('#rep-lista').innerHTML = `<p class="vacio">No se pudo cargar el contenido. Esta página debe verse desde su dirección web (no abriendo el archivo directamente).</p>`;

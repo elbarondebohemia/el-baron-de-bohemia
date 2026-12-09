@@ -1,11 +1,46 @@
 {
     "canciones":  [
                       {
+                          "titulo":  "Alma negra",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/alma-negra.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Amada mía",
                           "genero":  "Boleros",
                           "detalle":  "Bolero · estilo Olimpo Cárdenas",
                           "audio":  "media/uploads/canciones/amada-mia.mp3",
                           "portada":  "media/uploads/caratulas/amada-mia.jpg"
+                      },
+                      {
+                          "titulo":  "Amigo de qué",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Orlando Contreras",
+                          "audio":  "media/uploads/canciones/amigo-de-que.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Amor de pobre",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/amor-de-pobre.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Amor del alma",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/amor-del-alma.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Amorcito corazón",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/amorcito-corazon.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Aunque me duela el alma",
@@ -29,11 +64,25 @@
                           "portada":  "media/uploads/caratulas/calabozo-de-mis-penas.jpg"
                       },
                       {
+                          "titulo":  "Celos sin razón",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/celos-sin-razon.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Cómo voy a olvidarte",
                           "genero":  "Boleros",
                           "detalle":  "Bolero",
                           "audio":  "media/uploads/canciones/como-voy-a-olvidarte.mp3",
                           "portada":  "media/uploads/caratulas/como-voy-a-olvidarte.jpg"
+                      },
+                      {
+                          "titulo":  "Compañera mía",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/companera-mia.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Contigo",
@@ -43,11 +92,116 @@
                           "portada":  "media/uploads/caratulas/contigo.jpg"
                       },
                       {
+                          "titulo":  "Cuando estemos viejos (esposa)",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/cuando-estemos-viejos-esposa.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Cuando estemos viejos (novia)",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/cuando-estemos-viejos-novia.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Cuánto te debo",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/cuanto-te-debo.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "De qué presumes",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/de-que-presumes.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Dile que por mí no tema",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/dile-que-por-mi-no-tema.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Dolor de hombre",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Orlando Contreras",
+                          "audio":  "media/uploads/canciones/dolor-de-hombre.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Dónde estás corazón",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/donde-estas-corazon.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "El aguacate",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/el-aguacate.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "En ese más allá",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/en-ese-mas-alla.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Espérame en el cielo",
                           "genero":  "Boleros",
                           "detalle":  "Bolero",
                           "audio":  "media/uploads/canciones/esperame-en-el-cielo.mp3",
                           "portada":  "media/uploads/caratulas/esperame-en-el-cielo.jpg"
+                      },
+                      {
+                          "titulo":  "Estoy desengañado",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Orlando Contreras",
+                          "audio":  "media/uploads/canciones/estoy-desenganado.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Fe verdadera",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/fe-verdadera.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Historia de amor (Olga)",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/historia-de-amor-olga.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Historia de un amor",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/historia-de-un-amor.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Inolvidable",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/inolvidable.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "La copa rota",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/la-copa-rota.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Lo nuestro terminó",
@@ -64,6 +218,13 @@
                           "portada":  "media/uploads/caratulas/lo-que-es-la-vida.jpg"
                       },
                       {
+                          "titulo":  "Los versos a mi madre",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/los-versos-a-mi-madre.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Lucerito de plata",
                           "genero":  "Boleros",
                           "detalle":  "Bolero",
@@ -71,11 +232,32 @@
                           "portada":  "media/uploads/caratulas/lucerito-de-plata.jpg"
                       },
                       {
+                          "titulo":  "Madrecita ideal",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/madrecita-ideal.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Madrigal",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/madrigal.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Me tomas y me dejas",
                           "genero":  "Boleros",
                           "detalle":  "Música popular",
                           "audio":  "media/uploads/canciones/me-tomas-y-me-dejas.mp3",
                           "portada":  "media/uploads/caratulas/me-tomas-y-me-dejas.jpg"
+                      },
+                      {
+                          "titulo":  "Miedo de hablarte",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Olimpo Cárdenas",
+                          "audio":  "media/uploads/canciones/miedo-de-hablarte.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Mira que eres linda",
@@ -92,11 +274,32 @@
                           "portada":  "media/uploads/caratulas/niegalo-todo.jpg"
                       },
                       {
+                          "titulo":  "Noches de Bocagrande",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/noches-de-bocagrande.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Nuestro juramento",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/nuestro-juramento.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Ofensa",
                           "genero":  "Boleros",
                           "detalle":  "Bolero",
                           "audio":  "media/uploads/canciones/ofensa.mp3",
                           "portada":  "media/uploads/caratulas/ofensa.jpg"
+                      },
+                      {
+                          "titulo":  "Para qué se quiere",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/para-que-se-quiere.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Perdón por adorarte",
@@ -106,11 +309,53 @@
                           "portada":  "media/uploads/caratulas/perdon-por-adorarte.jpg"
                       },
                       {
+                          "titulo":  "Piel canela",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/piel-canela.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Pobre novia",
                           "genero":  "Boleros",
                           "detalle":  "Bolero · estilo Julio Jaramillo",
                           "audio":  "media/uploads/canciones/pobre-novia.mp3",
                           "portada":  "media/uploads/caratulas/pobre-novia.jpg"
+                      },
+                      {
+                          "titulo":  "Por dos caminos",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/por-dos-caminos.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Por un puñado de oro",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Orlando Contreras",
+                          "audio":  "media/uploads/canciones/por-un-punado-de-oro.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Que Dios me libre",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/que-dios-me-libre.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Reminiscencias",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/reminiscencias.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Sé que me matas",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/se-que-me-matas.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Sin ti",
@@ -125,6 +370,34 @@
                           "detalle":  "Bolero · estilo Julio Jaramillo",
                           "audio":  "media/uploads/canciones/sombras.mp3",
                           "portada":  "media/uploads/caratulas/sombras.jpg"
+                      },
+                      {
+                          "titulo":  "Te esperaré",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/te-esperare.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Tu duda y la mía",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Olimpo Cárdenas",
+                          "audio":  "media/uploads/canciones/tu-duda-y-la-mia.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Vete, aléjate de mí",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero · estilo Julio Jaramillo",
+                          "audio":  "media/uploads/canciones/vete-alejate-de-mi.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Voy gritando por la calle",
+                          "genero":  "Boleros",
+                          "detalle":  "Bolero",
+                          "audio":  "media/uploads/canciones/voy-gritando-por-la-calle.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Amémonos",
@@ -148,11 +421,74 @@
                           "portada":  "media/uploads/caratulas/ausente-madre-mia.jpg"
                       },
                       {
+                          "titulo":  "Borracho por amor",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Vals",
+                          "audio":  "media/uploads/canciones/borracho-por-amor.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Cuando voy por la calle",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Vals",
+                          "audio":  "media/uploads/canciones/cuando-voy-por-la-calle.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Cuando yo era niño",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Estilo Los Visconti",
+                          "audio":  "media/uploads/canciones/cuando-yo-era-nino.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Dónde andará",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Estilo Los Visconti",
+                          "audio":  "media/uploads/canciones/donde-andara.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "El camino de la vida",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Vals",
+                          "audio":  "media/uploads/canciones/el-camino-de-la-vida.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "El redentor",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Vals",
+                          "audio":  "media/uploads/canciones/el-redentor.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "El rosario de mi madre",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Vals",
+                          "audio":  "media/uploads/canciones/el-rosario-de-mi-madre.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Flor de bulevar",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Vals",
+                          "audio":  "media/uploads/canciones/flor-de-bulevar.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Jamás",
                           "genero":  "Valses y pasillos",
                           "detalle":  "Estilo Los Visconti",
                           "audio":  "media/uploads/canciones/jamas.mp3",
                           "portada":  "media/uploads/caratulas/jamas.jpg"
+                      },
+                      {
+                          "titulo":  "La cama vacía",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Vals",
+                          "audio":  "media/uploads/canciones/la-cama-vacia.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Mentiras",
@@ -162,6 +498,27 @@
                           "portada":  "media/uploads/caratulas/mentiras.jpg"
                       },
                       {
+                          "titulo":  "Merceditas",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Estilo Los Visconti",
+                          "audio":  "media/uploads/canciones/merceditas.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Mujer ingrata",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Estilo Los Visconti",
+                          "audio":  "media/uploads/canciones/mujer-ingrata.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Ocúltame esos ojos",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Pasillo",
+                          "audio":  "media/uploads/canciones/ocultame-esos-ojos.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Por este amor sin tiempo",
                           "genero":  "Valses y pasillos",
                           "detalle":  "Estilo Los Visconti",
@@ -169,11 +526,53 @@
                           "portada":  "media/uploads/caratulas/por-este-amor-sin-tiempo.jpg"
                       },
                       {
+                          "titulo":  "Razón de vivir",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Estilo Los Visconti",
+                          "audio":  "media/uploads/canciones/razon-de-vivir.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Rencor",
                           "genero":  "Valses y pasillos",
                           "detalle":  "Estilo Los Visconti",
                           "audio":  "media/uploads/canciones/rencor.mp3",
                           "portada":  "media/uploads/caratulas/rencor.jpg"
+                      },
+                      {
+                          "titulo":  "Rosas de otoño",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Vals",
+                          "audio":  "media/uploads/canciones/rosas-de-otono.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Si te has quedado sola",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Estilo Los Visconti",
+                          "audio":  "media/uploads/canciones/si-te-has-quedado-sola.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Siempre solo",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Estilo Los Visconti",
+                          "audio":  "media/uploads/canciones/siempre-solo.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Yo no sé qué me han hecho tus ojos",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Vals",
+                          "audio":  "media/uploads/canciones/yo-no-se-que-me-han-hecho-tus-ojos.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Yo vendo unos ojos negros",
+                          "genero":  "Valses y pasillos",
+                          "detalle":  "Estilo Los Visconti",
+                          "audio":  "media/uploads/canciones/yo-vendo-unos-ojos-negros.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Zamba para olvidar",
@@ -190,6 +589,13 @@
                           "portada":  "media/uploads/caratulas/a-quien-enganas-abuelo.jpg"
                       },
                       {
+                          "titulo":  "Caballo viejo",
+                          "genero":  "Música colombiana",
+                          "detalle":  "Llanera",
+                          "audio":  "media/uploads/canciones/caballo-viejo.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "El regreso",
                           "genero":  "Música colombiana",
                           "detalle":  "Música colombiana",
@@ -204,11 +610,25 @@
                           "portada":  "media/uploads/caratulas/el-viento-se-lo-llevo.jpg"
                       },
                       {
+                          "titulo":  "La nieve de los años",
+                          "genero":  "Música colombiana",
+                          "detalle":  "Música colombiana",
+                          "audio":  "media/uploads/canciones/la-nieve-de-los-anos.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "La ruana",
                           "genero":  "Música colombiana",
                           "detalle":  "Música colombiana",
                           "audio":  "media/uploads/canciones/la-ruana.mp3",
                           "portada":  "media/uploads/caratulas/la-ruana.jpg"
+                      },
+                      {
+                          "titulo":  "Las acacias",
+                          "genero":  "Música colombiana",
+                          "detalle":  "Música colombiana",
+                          "audio":  "media/uploads/canciones/las-acacias.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Los cisnes",
@@ -225,11 +645,39 @@
                           "portada":  "media/uploads/caratulas/negrita.jpg"
                       },
                       {
+                          "titulo":  "No es tan fácil",
+                          "genero":  "Música colombiana",
+                          "detalle":  "Música colombiana",
+                          "audio":  "media/uploads/canciones/no-es-tan-facil.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Pueblito viejo",
+                          "genero":  "Música colombiana",
+                          "detalle":  "Música colombiana",
+                          "audio":  "media/uploads/canciones/pueblito-viejo.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Soberbia",
+                          "genero":  "Música colombiana",
+                          "detalle":  "Música colombiana",
+                          "audio":  "media/uploads/canciones/soberbia.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Soy colombiano",
                           "genero":  "Música colombiana",
                           "detalle":  "Música colombiana",
                           "audio":  "media/uploads/canciones/soy-colombiano.mp3",
                           "portada":  "media/uploads/caratulas/soy-colombiano.jpg"
+                      },
+                      {
+                          "titulo":  "Yo también tuve veinte años",
+                          "genero":  "Música colombiana",
+                          "detalle":  "Música colombiana",
+                          "audio":  "media/uploads/canciones/yo-tambien-tuve-veinte-anos.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Amiga",
@@ -258,6 +706,13 @@
                           "detalle":  "Balada",
                           "audio":  "media/uploads/canciones/aquellas-pequenas-cosas.mp3",
                           "portada":  "media/uploads/caratulas/aquellas-pequenas-cosas.jpg"
+                      },
+                      {
+                          "titulo":  "Así es Carolita",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/asi-es-carolita.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Borra",
@@ -309,11 +764,60 @@
                           "portada":  "media/uploads/caratulas/cuando-tu-no-estas.jpg"
                       },
                       {
+                          "titulo":  "Desde que tú te has ido",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/desde-que-tu-te-has-ido.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Dispuesto a amarte",
                           "genero":  "Baladas",
                           "detalle":  "Balada",
                           "audio":  "media/uploads/canciones/dispuesto-a-amarte.mp3",
                           "portada":  "media/uploads/caratulas/dispuesto-a-amarte.jpg"
+                      },
+                      {
+                          "titulo":  "Dueño de nada",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/dueno-de-nada.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "El amor",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/el-amor.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "El amor de mi vida",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/el-amor-de-mi-vida.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Esa triste guitarra",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/esa-triste-guitarra.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Este terco corazón",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/este-terco-corazon.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Esto es el amor",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/esto-es-el-amor.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Hey",
@@ -337,11 +841,32 @@
                           "portada":  "media/uploads/caratulas/la-mujer-que-yo-quiero.jpg"
                       },
                       {
+                          "titulo":  "La nave del olvido",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/la-nave-del-olvido.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Los abedules",
                           "genero":  "Baladas",
                           "detalle":  "Balada",
                           "audio":  "media/uploads/canciones/los-abedules.mp3",
                           "portada":  "media/uploads/caratulas/los-abedules.jpg"
+                      },
+                      {
+                          "titulo":  "Los recuerdos",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/los-recuerdos.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Me olvidé de vivir",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/me-olvide-de-vivir.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Mi niñez",
@@ -358,11 +883,81 @@
                           "portada":  "media/uploads/caratulas/mi-viejo.jpg"
                       },
                       {
+                          "titulo":  "Pobre diablo",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/pobre-diablo.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Procuro olvidarte",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/procuro-olvidarte.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Rodando caminos",
                           "genero":  "Baladas",
                           "detalle":  "Balada",
                           "audio":  "media/uploads/canciones/rodando-caminos.mp3",
                           "portada":  "media/uploads/caratulas/rodando-caminos.jpg"
+                      },
+                      {
+                          "titulo":  "Si no te hubieras ido",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/si-no-te-hubieras-ido.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Si te pudiera mentir",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/si-te-pudiera-mentir.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Si ya no te vuelvo a ver",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/si-ya-no-te-vuelvo-a-ver.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Sueño contigo",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/sueno-contigo.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Te amaré (versión acústica)",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/te-amare-v-acustica.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Tentación",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/tentacion.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Tío Alberto",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/tio-alberto.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Todo se derrumbó dentro de mí",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/todo-se-derrumbo-dentro-de-mi.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Tu espalda",
@@ -377,6 +972,20 @@
                           "detalle":  "Balada",
                           "audio":  "media/uploads/canciones/uno-de-tantos.mp3",
                           "portada":  "media/uploads/caratulas/uno-de-tantos.jpg"
+                      },
+                      {
+                          "titulo":  "Ven con el alma desnuda",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/ven-con-el-alma-desnuda.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Y quién puede ser",
+                          "genero":  "Baladas",
+                          "detalle":  "Balada",
+                          "audio":  "media/uploads/canciones/y-quien-puede-ser.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Y sigo enamorado",
@@ -428,6 +1037,13 @@
                           "portada":  "media/uploads/caratulas/ilusion-azul.jpg"
                       },
                       {
+                          "titulo":  "Obsesión",
+                          "genero":  "Tangos",
+                          "detalle":  "Tango",
+                          "audio":  "media/uploads/canciones/obsesion.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Percal",
                           "genero":  "Tangos",
                           "detalle":  "Tango",
@@ -470,11 +1086,53 @@
                           "portada":  "media/uploads/caratulas/sangre-maleva.jpg"
                       },
                       {
+                          "titulo":  "Siempre amigos",
+                          "genero":  "Tangos",
+                          "detalle":  "Tango",
+                          "audio":  "media/uploads/canciones/siempre-amigos.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Soledad",
                           "genero":  "Tangos",
                           "detalle":  "Tango",
                           "audio":  "media/uploads/canciones/soledad.mp3",
                           "portada":  "media/uploads/caratulas/soledad.jpg"
+                      },
+                      {
+                          "titulo":  "Vendrás alguna vez",
+                          "genero":  "Tangos",
+                          "detalle":  "Tango",
+                          "audio":  "media/uploads/canciones/vendras-alguna-vez.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Volvamos a empezar",
+                          "genero":  "Tangos",
+                          "detalle":  "Tango",
+                          "audio":  "media/uploads/canciones/volvamos-a-empezar.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Volver",
+                          "genero":  "Tangos",
+                          "detalle":  "Tango",
+                          "audio":  "media/uploads/canciones/volver.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Zapatos rotos",
+                          "genero":  "Tangos",
+                          "detalle":  "Tango",
+                          "audio":  "media/uploads/canciones/zapatos-rotos.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Al final del verano",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/al-final-del-verano.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Aunque me duela el alma",
@@ -484,10 +1142,45 @@
                           "portada":  "media/uploads/caratulas/aunque-me-duela-el-alma-ranchera.jpg"
                       },
                       {
+                          "titulo":  "Bohemio de afición",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/bohemio-de-aficion.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Cataclismo",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/cataclismo.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Cenizas",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/cenizas.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Contigo aprendí",
                           "genero":  "Rancheras",
                           "detalle":  "Ranchera",
                           "audio":  "media/uploads/canciones/contigo-aprendi.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Costumbres",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/costumbres.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "De 7 a 9",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/de-7-a-9.mp3",
                           "portada":  ""
                       },
                       {
@@ -505,11 +1198,81 @@
                           "portada":  "media/uploads/caratulas/deja-que-salga-la-luna.jpg"
                       },
                       {
+                          "titulo":  "Déjame",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/dejame.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Después de ti qué",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/despues-de-ti-que.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "El andariego",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/el-andariego.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "El guitarro",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/el-guitarro.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "El rey",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/el-rey.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Ella",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/ella.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Inconsolable",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/inconsolable.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "La mano de Dios",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/la-mano-de-dios.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Mal pago",
                           "genero":  "Rancheras",
                           "detalle":  "Ranchera",
                           "audio":  "media/uploads/canciones/mal-pago.mp3",
                           "portada":  "media/uploads/caratulas/mal-pago.jpg"
+                      },
+                      {
+                          "titulo":  "Me voy a quitar de en medio",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/me-voy-a-quitar-de-enmedio.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Mi otra mitad",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/mi-otra-mitad.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Miraron llorar a un hombre",
@@ -519,11 +1282,88 @@
                           "portada":  "media/uploads/caratulas/miraron-llorar-a-un-hombre.jpg"
                       },
                       {
+                          "titulo":  "No trates de mentir",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/no-trates-de-mentir.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "No, no y no",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/no-no-y-no.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Nube viajera",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/nube-viajera.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Para morir iguales",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/para-morir-iguales.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Que digan misa",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/que-digan-misa.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Rayito de luna",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/rayito-de-luna.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Sabor a prohibido",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/sabor-a-prohibido.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Se me olvidó otra vez",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/se-me-olvido-otra-vez.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Señora bonita",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/senora-bonita.mp3",
+                          "portada":  ""
+                      },
+                      {
+                          "titulo":  "Sin ti",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/sin-ti-ranchera.mp3",
+                          "portada":  ""
+                      },
+                      {
                           "titulo":  "Sin verte",
                           "genero":  "Rancheras",
                           "detalle":  "Ranchera",
                           "audio":  "media/uploads/canciones/sin-verte.mp3",
                           "portada":  "media/uploads/caratulas/sin-verte.jpg"
+                      },
+                      {
+                          "titulo":  "Suerte loca",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/suerte-loca.mp3",
+                          "portada":  ""
                       },
                       {
                           "titulo":  "Te amaré toda la vida",
@@ -538,6 +1378,13 @@
                           "detalle":  "Ranchera",
                           "audio":  "media/uploads/canciones/todo-acabo.mp3",
                           "portada":  "media/uploads/caratulas/todo-acabo.jpg"
+                      },
+                      {
+                          "titulo":  "Trono caído",
+                          "genero":  "Rancheras",
+                          "detalle":  "Ranchera",
+                          "audio":  "media/uploads/canciones/trono-caido.mp3",
+                          "portada":  ""
                       }
                   ],
     "videoclips":  [
