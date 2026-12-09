@@ -14,7 +14,7 @@ locale: es
 
 # Dónde se guardan las fotos, audios y videos que se suben desde el panel
 media_folder: "media/uploads"
-public_folder: "/media/uploads"
+public_folder: "media/uploads"   # sin "/" inicial: rutas relativas
 
 collections:
   # ------------------------------------------------------------------
@@ -39,11 +39,13 @@ collections:
             fields:
               - { label: "Agradecimiento", name: agradecimiento, widget: text }
               - { label: "Lo que te ofrezco (géneros)", name: generos, widget: text }
+              - { label: "Imagen de fondo", name: fondo, widget: image, required: false }
           - label: "El Barón (biografía)"
             name: baron
             widget: object
             fields:
               - { label: "Frase inicial", name: frase, widget: string }
+              - { label: "Narración de la historia (mp3)", name: narracion, widget: file, required: false, hint: "Si lo dejas vacío, el botón de narración no aparece." }
               - label: "Párrafos de la historia"
                 name: parrafos
                 widget: list
@@ -97,9 +99,22 @@ collections:
             hint: "Sube el mp3 (idealmente de menos de 10 MB)."
             fields:
               - { label: "Título", name: titulo, widget: string }
-              - { label: "Detalle (género, año…)", name: detalle, widget: string, required: false }
+              - label: "Género (para el filtro)"
+                name: genero
+                widget: select
+                options: ["Boleros", "Valses y pasillos", "Música colombiana", "Baladas", "Tangos", "Rancheras"]
+              - { label: "Detalle (ej. Bolero · estilo Julio Jaramillo)", name: detalle, widget: string, required: false }
               - { label: "Archivo de audio (mp3)", name: audio, widget: file, required: false }
               - { label: "Carátula", name: portada, widget: image, required: false }
+          - label: "Videoclips"
+            name: videoclips
+            widget: list
+            summary: "{{fields.titulo}}"
+            hint: "Pega el enlace del video de YouTube. La miniatura se toma sola."
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Detalle", name: detalle, widget: string, required: false }
+              - { label: "Enlace de YouTube", name: enlace, widget: string }
           - label: "Videos de eventos"
             name: eventos
             widget: list
