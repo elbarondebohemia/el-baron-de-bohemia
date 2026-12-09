@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: USUARIO-DE-GITHUB/el-baron-de-bohemia   # ← cambiar por el repositorio real
+  repo: elbarondebohemia/el-baron-de-bohemia
   branch: main
 
 # Solo para pruebas en el computador con "npx decap-server"
