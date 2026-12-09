@@ -1,0 +1,141 @@
+# Panel de administración de "El Barón de Bohemia" (Decap CMS)
+# El Barón entra en  https://SU-SITIO/admin  con el botón "Iniciar sesión con GitHub".
+# Ver GUIA_PUBLICACION.md para la configuración inicial.
+
+backend:
+  name: github
+  repo: USUARIO-DE-GITHUB/el-baron-de-bohemia   # ← cambiar por el repositorio real
+  branch: main
+
+# Solo para pruebas en el computador con "npx decap-server"
+local_backend: true
+
+locale: es
+
+# Dónde se guardan las fotos, audios y videos que se suben desde el panel
+media_folder: "media/uploads"
+public_folder: "/media/uploads"
+
+collections:
+  # ------------------------------------------------------------------
+  - name: pagina
+    label: "Textos de la página"
+    files:
+      - name: sitio
+        label: "Página principal"
+        file: "content/sitio.json"
+        fields:
+          - label: "Inicio"
+            name: inicio
+            widget: object
+            fields:
+              - { label: "Frase de bienvenida", name: bienvenida, widget: string }
+              - { label: "Nombre artístico", name: nombre, widget: string }
+              - { label: "Lema", name: lema, widget: string }
+              - { label: "Foto principal", name: foto, widget: image, required: false }
+          - label: "Descubre más"
+            name: descubre
+            widget: object
+            fields:
+              - { label: "Agradecimiento", name: agradecimiento, widget: text }
+              - { label: "Lo que te ofrezco (géneros)", name: generos, widget: text }
+          - label: "El Barón (biografía)"
+            name: baron
+            widget: object
+            fields:
+              - { label: "Frase inicial", name: frase, widget: string }
+              - label: "Párrafos de la historia"
+                name: parrafos
+                widget: list
+                hint: "Cada elemento es un párrafo. Lo que esté entre «comillas así» se resalta en dorado."
+                field: { label: "Párrafo", name: parrafo, widget: text }
+              - label: "Datos destacados"
+                name: datos
+                widget: list
+                fields:
+                  - { label: "Número", name: numero, widget: string }
+                  - { label: "Texto", name: texto, widget: string }
+              - { label: "Foto de El Barón", name: foto, widget: image, required: false }
+          - label: "Multimedia"
+            name: multimedia
+            widget: object
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Subtítulo", name: subtitulo, widget: string }
+          - label: "Repertorio"
+            name: repertorio
+            widget: object
+            fields:
+              - { label: "Texto de complacencias especiales", name: complacencias, widget: text }
+          - label: "Reserva tu fecha"
+            name: reserva
+            widget: object
+            fields:
+              - { label: "Subtítulo", name: subtitulo, widget: string }
+              - { label: "Tipos de eventos", name: eventos, widget: list, field: { label: "Evento", name: evento, widget: string } }
+              - { label: "Shows de canto en vivo", name: shows, widget: list, field: { label: "Show", name: show, widget: string } }
+              - { label: "Opción completa incluye", name: completa, widget: list, field: { label: "Elemento", name: elemento, widget: string } }
+          - label: "Contacto"
+            name: contacto
+            widget: object
+            fields:
+              - { label: "Número de WhatsApp (como se muestra)", name: whatsapp, widget: string, hint: "Ejemplo: 321 766 60 16" }
+              - { label: "Indicativo del país", name: indicativo, widget: string, default: "57", hint: "Colombia = 57" }
+
+  # ------------------------------------------------------------------
+  - name: multimedia
+    label: "Multimedia"
+    files:
+      - name: multimedia
+        label: "Canciones, videos y lives"
+        file: "content/multimedia.json"
+        fields:
+          - label: "Canciones grabadas"
+            name: canciones
+            widget: list
+            summary: "{{fields.titulo}}"
+            hint: "Sube el mp3 (idealmente de menos de 10 MB)."
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Detalle (género, año…)", name: detalle, widget: string, required: false }
+              - { label: "Archivo de audio (mp3)", name: audio, widget: file, required: false }
+              - { label: "Carátula", name: portada, widget: image, required: false }
+          - label: "Videos de eventos"
+            name: eventos
+            widget: list
+            summary: "{{fields.titulo}}"
+            hint: "Para videos largos, súbelos a YouTube y pega aquí el enlace."
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Detalle (lugar, fecha…)", name: detalle, widget: string, required: false }
+              - { label: "Enlace de YouTube, Facebook o Instagram", name: enlace, widget: string, required: false }
+              - { label: "O subir un video corto (mp4)", name: video, widget: file, required: false }
+              - { label: "Imagen de portada", name: portada, widget: image, required: false }
+          - label: "Lives"
+            name: lives
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Título", name: titulo, widget: string }
+              - { label: "Detalle (red social, fecha…)", name: detalle, widget: string, required: false }
+              - { label: "Enlace del live", name: enlace, widget: string }
+              - { label: "Imagen de portada", name: portada, widget: image, required: false }
+
+  # ------------------------------------------------------------------
+  - name: repertorio
+    label: "Repertorio"
+    files:
+      - name: repertorio
+        label: "Canciones por género"
+        file: "content/repertorio.json"
+        fields:
+          - label: "Géneros"
+            name: generos
+            widget: list
+            summary: "{{fields.nombre}}"
+            fields:
+              - { label: "Nombre del género", name: nombre, widget: string }
+              - label: "Canciones"
+                name: canciones
+                widget: list
+                field: { label: "Canción", name: cancion, widget: string }

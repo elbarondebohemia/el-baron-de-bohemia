@@ -1,0 +1,45 @@
+{
+  "inicio": {
+    "bienvenida": "Bienvenidos a la página de",
+    "nombre": "El Barón de Bohemia",
+    "lema": "El toque musical que tu celebración merece.",
+    "foto": ""
+  },
+  "descubre": {
+    "agradecimiento": "Aprovecho para agradecerte por elegirme y permitirme llevar a tu velada íntima, la calidez de la bohemia.",
+    "generos": "Boleros, valses, pasillos, bambucos, tangos, zambas, baladas y rancheras es lo que te ofrezco."
+  },
+  "baron": {
+    "frase": "Una historia que se canta con el alma.",
+    "parrafos": [
+      "El Barón de Bohemia nace de una pasión cultivada desde la infancia, entre guitarras, canciones y el legado musical de un padre que sembró en su hijo el amor por la música.",
+      "A los diez años recibió de él una frase que terminaría convirtiéndose en identidad y destino: «Cante como un BARÓN».",
+      "Hoy, esa inspiración se transforma en una propuesta artística que reúne la esencia del bolero, la ranchera, el tango, el vals, el pasillo y otros géneros que han hecho historia en la música romántica y tradicional.",
+      "Con más de 200 interpretaciones en su repertorio, El Barón de Bohemia busca preservar ese patrimonio musical, conquistar nuevos públicos y llevar su propuesta a escenarios donde la música siga siendo protagonista de las emociones, los recuerdos y la vida.",
+      "Su propósito es trascender en el tiempo, haciendo de cada canción una experiencia y de cada presentación un recuerdo inolvidable."
+    ],
+    "datos": [
+      { "numero": "+200", "texto": "Interpretaciones" },
+      { "numero": "+3", "texto": "Años cantándole al Eje Cafetero" },
+      { "numero": "8", "texto": "Géneros musicales" }
+    ],
+    "foto": ""
+  },
+  "multimedia": {
+    "titulo": "Escucha y mira mi trabajo",
+    "subtitulo": "Canciones grabadas, momentos de sus presentaciones y transmisiones en vivo."
+  },
+  "repertorio": {
+    "complacencias": "Si deseas una canción especial, indícanos con treinta días de antelación a tu evento el nombre de la canción o canciones que quieres escuchar en la presentación en vivo de El Barón de Bohemia."
+  },
+  "reserva": {
+    "subtitulo": "Canciones que abrazan el alma y despiertan recuerdos.",
+    "eventos": ["Cumpleaños", "Bodas", "Reencuentros", "Celebraciones familiares", "Eventos corporativos"],
+    "shows": ["Show Tango", "Show Ranchero", "Show de Baladas", "Show Variado", "Canto con pistas"],
+    "completa": ["Show de canto en vivo", "Sonido profesional", "Luces", "DJ para los intermedios", "Hasta 200 personas"]
+  },
+  "contacto": {
+    "whatsapp": "321 766 60 16",
+    "indicativo": "57"
+  }
+}

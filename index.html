@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Barón de Bohemia</title>
+<meta name="claude:search" content="Página web de un cantante de música bohemia: boleros, valses, pasillos, tangos, baladas y rancheras. Incluye biografía, multimedia, repertorio interactivo con buscador y filtros por género, y reserva de eventos por WhatsApp. Diseño elegante en negro y dorado."><meta name="description" content="El Barón de Bohemia — Boleros, valses, pasillos, bambucos, tangos, zambas, baladas y rancheras. El toque musical que tu celebración merece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --negro:#0b0907;
+    --carbon:#15110d;
+    --cafe:#2a1a10;
+    --oro:#d4a94f;
+    --oro-claro:#f1d391;
+    --oro-osc:#8a6424;
+    --crema:#f3e3c3;
+    --texto:#e9d8b6;
+    --tenue:#a8946f;
+    --serif-cap:'Cinzel', Georgia, serif;
+    --serif:'Cormorant Garamond', Georgia, serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{background:var(--negro);color:var(--texto);font-family:var(--serif);font-size:20px;line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Navegación ---------- */
+  nav.top{position:sticky;top:0;z-index:20;background:rgba(11,9,7,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(212,169,79,.18)}
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .mono{font-family:var(--serif-cap);font-weight:600;font-size:26px;letter-spacing:-2px;color:var(--oro);text-decoration:none}
+  .mono span{font-size:14px;letter-spacing:3px;margin-left:12px;color:var(--oro-claro);font-weight:400}
+  nav.top ul{display:flex;gap:28px;list-style:none}
+  nav.top ul a{font-family:var(--serif-cap);font-size:13px;letter-spacing:2px;text-decoration:none;color:var(--texto);opacity:.8}
+  nav.top ul a:hover{opacity:1;color:var(--oro-claro)}
+  .menu-btn{display:none;background:none;border:1px solid var(--oro-osc);color:var(--oro);font-family:var(--serif-cap);padding:6px 12px;cursor:pointer}
+
+  /* ---------- Adornos ---------- */
+  .ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--oro);margin:18px auto}
+  .ornament::before,.ornament::after{content:"";height:1px;width:110px;background:linear-gradient(90deg,transparent,var(--oro))}
+  .ornament::after{transform:scaleX(-1)}
+  .ornament i{font-style:normal;font-size:14px}
+  .kicker{font-family:var(--serif-cap);letter-spacing:4px;font-size:14px;color:var(--oro-claro);text-transform:uppercase}
+  h2.titulo{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,60px);color:var(--oro-claro);text-align:center;line-height:1.1}
+  .sub{text-align:center;font-style:italic;color:var(--tenue);max-width:640px;margin:0 auto}
+
+  /* ---------- Placas doradas (botones) ---------- */
+  .placa{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    font-family:var(--serif-cap);letter-spacing:2px;color:#2a1a08;text-decoration:none;
+    padding:16px 34px;border-radius:4px;cursor:pointer;border:1px solid #6d4c17;
+    background:linear-gradient(180deg,#f5dc9a 0%,#d6ac55 38%,#b8873a 62%,#e3bf6e 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.5);
+    transition:transform .15s, box-shadow .15s}
+  .placa:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.25),0 10px 26px rgba(212,169,79,.25)}
+  .placa .bb{height:1.9em;width:auto;flex:none;margin:-.3em 0;filter:drop-shadow(0 1px 0 rgba(255,240,200,.6)) drop-shadow(0 0 1px rgba(60,35,5,.9)) drop-shadow(0 2px 3px rgba(60,35,5,.45))}
+  .placa.tornillos::before,.placa.tornillos::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff3c9,#7a5518);top:7px;left:8px;box-shadow:calc(100% + 0px) 0 0 transparent}
+  .placa.tornillos::after{left:auto;right:8px}
+
+  /* ---------- Espacio reservado para foto ---------- */
+  .foto-pendiente{border:1px dashed rgba(212,169,79,.45);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;color:var(--tenue);font-style:italic;font-size:16px;padding:20px;
+    background:radial-gradient(ellipse at 50% 30%,rgba(212,169,79,.10),transparent 70%)}
+  .foto-pendiente.con-foto{border:none;padding:0;overflow:hidden;background:none}
+  .foto-pendiente.con-foto img{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px}
+  .media-card .slot img{width:100%;height:100%;object-fit:cover;display:block}
+  .media-card .ver{display:inline-block;margin-top:6px;font-size:16px;color:var(--oro-claro);text-decoration:none}
+  .hero-txt h1{text-wrap:balance}
+  .foto-pendiente b{font-family:var(--serif-cap);font-style:normal;font-weight:600;font-size:54px;letter-spacing:-6px;color:rgba(212,169,79,.35);line-height:1;margin-bottom:10px}
+
+  /* ---------- Inicio ---------- */
+  #inicio{min-height:calc(100vh - 64px);display:grid;place-items:center;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse 45% 70% at 30% 0%,rgba(241,211,145,.22),transparent 70%),
+               radial-gradient(ellipse 60% 50% at 70% 100%,rgba(138,100,36,.18),transparent 70%),var(--negro)}
+  #inicio .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding-top:40px;padding-bottom:40px}
+  #inicio .foto-pendiente{aspect-ratio:4/5;max-height:72vh}
+  .hero-txt{text-align:center}
+  .hero-txt h1{font-family:var(--serif-cap);font-weight:400;font-size:clamp(46px,7vw,84px);line-height:1.05;color:var(--oro);
+    background:linear-gradient(180deg,#f8e3ac,#c99a43 60%,#9c7029);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-txt .lema{font-style:italic;font-size:26px;color:var(--crema);margin:8px 0 34px}
+
+  /* ---------- Descubre más ---------- */
+  #descubre{padding:90px 0;background:linear-gradient(180deg,var(--negro),var(--carbon))}
+  #descubre .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+  .agradece{font-style:italic;font-size:24px;color:var(--oro-claro);text-align:right;border-right:1px solid rgba(212,169,79,.3);padding-right:40px}
+  .agradece p+p{margin-top:20px}
+  .placas{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+  .placas h2{font-weight:400;font-size:56px;color:var(--oro-claro);line-height:1}
+  .placas .placa{width:min(380px,100%);font-size:19px;padding:20px 30px}
+
+  /* ---------- Secciones ---------- */
+  section.bloque{padding:100px 0}
+  section.bloque:nth-of-type(even){background:var(--carbon)}
+
+  /* El Barón */
+  .bio{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start;margin-top:48px}
+  .bio .foto-pendiente{aspect-ratio:3/4;position:sticky;top:90px}
+  .bio .texto p{font-style:italic;font-size:22px;text-align:justify;hyphens:auto}
+  .bio .texto p+p{margin-top:18px}
+  .bio .lead{font-size:30px!important;color:var(--oro-claro);text-align:left!important}
+  .cita{font-family:var(--serif-cap);color:var(--oro);font-style:normal;letter-spacing:1px}
+  .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  .dato{border-top:1px solid var(--oro-osc);padding-top:12px}
+  .dato strong{display:block;font-family:var(--serif-cap);font-size:32px;color:var(--oro);font-weight:400}
+  .dato span{font-size:16px;color:var(--tenue)}
+
+  /* Pestañas */
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:40px 0 34px}
+  .tab{font-family:var(--serif);font-style:italic;font-size:22px;padding:12px 28px;cursor:pointer;border-radius:4px;
+    border:1px solid var(--oro-osc);background:transparent;color:var(--oro-claro);transition:all .15s}
+  .tab:hover{border-color:var(--oro)}
+  .tab[aria-selected="true"]{color:#2a1a08;border-color:#6d4c17;
+    background:linear-gradient(180deg,#f5dc9a 0%,#d6ac55 38%,#b8873a 62%,#e3bf6e 100%)}
+  .tab small{font-style:normal;font-family:var(--serif-cap);font-size:12px;opacity:.75;margin-left:6px}
+
+  /* Multimedia */
+  .panel-desc{text-align:center;color:var(--tenue);font-style:italic;margin-bottom:30px}
+  .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+  .media-card{border:1px solid rgba(212,169,79,.25);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.02)}
+  .media-card .slot{aspect-ratio:16/10;display:grid;place-items:center;border-bottom:1px dashed rgba(212,169,79,.3);
+    background:radial-gradient(ellipse at 50% 40%,rgba(212,169,79,.10),transparent 70%);color:rgba(212,169,79,.5);font-size:40px}
+  .media-card .info{padding:14px 16px}
+  .media-card h4{font-weight:400;font-size:21px;color:var(--crema)}
+  .media-card p{font-size:15px;color:var(--tenue);font-style:italic}
+  .media-card audio,.media-card video,.media-card iframe{width:100%;display:block;border:0}
+  .aviso{margin:34px auto 0;max-width:620px;text-align:center;font-size:16px;color:var(--tenue);border:1px solid rgba(212,169,79,.2);padding:12px 18px;border-radius:4px}
+
+  /* Repertorio */
+  .rep-tools{display:flex;justify-content:center;margin-bottom:10px}
+  .buscar{width:min(460px,100%);background:transparent;border:none;border-bottom:1px solid var(--oro-osc);color:var(--crema);
+    font-family:var(--serif);font-size:22px;font-style:italic;padding:10px 4px;outline:none;text-align:center}
+  .buscar:focus{border-color:var(--oro)}
+  .buscar::placeholder{color:var(--tenue)}
+  .rep-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(212,169,79,.3);padding-bottom:10px;margin-bottom:18px}
+  .rep-head h3{font-weight:400;font-style:italic;font-size:36px;color:var(--oro-claro)}
+  .rep-head span{font-family:var(--serif-cap);font-size:13px;letter-spacing:2px;color:var(--tenue)}
+  .rep-grupo+.rep-grupo{margin-top:46px}
+  ol.canciones{columns:3 240px;column-gap:40px;list-style:none;counter-reset:n}
+  ol.canciones li{break-inside:avoid;padding:6px 0;border-bottom:1px solid rgba(212,169,79,.08);display:flex;gap:12px;font-size:20px}
+  ol.canciones li em{font-style:normal;font-family:var(--serif-cap);font-size:13px;color:var(--oro);min-width:28px;padding-top:5px}
+  .vacio{text-align:center;font-style:italic;color:var(--tenue);padding:30px}
+  .complacencias{margin-top:60px;text-align:center;padding:34px;border:1px solid rgba(212,169,79,.3);border-radius:6px;
+    background:linear-gradient(180deg,rgba(138,100,36,.15),transparent)}
+  .complacencias p{font-style:italic;font-size:22px;max-width:640px;margin:0 auto 22px}
+
+  /* Reserva */
+  .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .serv{border:1px solid rgba(212,169,79,.25);border-radius:6px;padding:28px 26px;background:rgba(255,255,255,.02)}
+  .serv h3{font-family:var(--serif-cap);font-weight:400;font-size:17px;letter-spacing:2px;color:var(--oro);margin-bottom:14px}
+  .serv ul{list-style:none}
+  .serv li{padding:5px 0;font-size:19px}
+  .serv li::before{content:"✦";color:var(--oro);font-size:12px;margin-right:10px;vertical-align:2px}
+  .serv.dest{border-color:var(--oro);background:linear-gradient(180deg,rgba(212,169,79,.12),transparent)}
+  .cta{text-align:center;margin-top:56px}
+  .cta .tel{font-family:var(--serif-cap);font-size:34px;color:var(--oro-claro);margin:6px 0 24px;letter-spacing:2px}
+
+  footer{border-top:1px solid rgba(212,169,79,.2);padding:40px 0;text-align:center;color:var(--tenue);font-size:16px}
+  footer .mono{display:inline-block;margin-bottom:8px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    nav.top ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--negro);border-bottom:1px solid rgba(212,169,79,.2)}
+    nav.top ul.abierto{display:flex}
+    nav.top ul a{display:block;padding:14px 24px}
+    .menu-btn{display:block}
+    #inicio .wrap,#descubre .wrap,.bio{grid-template-columns:1fr;gap:34px}
+    #inicio .foto-pendiente{max-height:46vh;width:70%;margin:0 auto;order:2}
+    .agradece{text-align:center;border-right:none;padding-right:0;border-bottom:1px solid rgba(212,169,79,.3);padding-bottom:30px}
+    .placas{align-items:center}
+    .placas h2{text-align:center}
+    .bio .foto-pendiente{position:static;max-width:340px;margin:0 auto;width:100%}
+    .mono span{font-size:11px;letter-spacing:2px;margin-left:8px;white-space:nowrap}
+    .servicios{grid-template-columns:1fr}
+    .datos{grid-template-columns:1fr 1fr 1fr}
+    section.bloque{padding:70px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="#inicio" class="mono">BB<span>EL BARÓN DE BOHEMIA</span></a>
+    <button class="menu-btn" aria-label="Abrir menú" onclick="document.querySelector('nav.top ul').classList.toggle('abierto')">MENÚ</button>
+    <ul>
+      <li><a href="#baron">EL BARÓN</a></li>
+      <li><a href="#multimedia">MULTIMEDIA</a></li>
+      <li><a href="#repertorio">REPERTORIO</a></li>
+      <li><a href="#reserva">RESERVA TU FECHA</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= INICIO ================= -->
+<header id="inicio">
+  <div class="wrap">
+    <div class="foto-pendiente" data-foto="inicio.foto"><b>BB</b>Foto principal<br>(pendiente de autorización)</div>
+    <div class="hero-txt">
+      <div class="kicker" data-k="inicio.bienvenida">Bienvenidos a la página de</div>
+      <div class="ornament"><i>✦</i></div>
+      <h1 data-k="inicio.nombre">El Barón de Bohemia</h1>
+      <div class="ornament"><i>✦</i></div>
+      <p class="lema" data-k="inicio.lema"></p>
+      <a href="#descubre" class="placa tornillos">ENTRAR</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= DESCUBRE MÁS ================= -->
+<section id="descubre">
+  <div class="wrap">
+    <div class="agradece">
+      <p data-k="descubre.agradecimiento"></p>
+      <p data-k="descubre.generos"></p>
+    </div>
+    <div class="placas">
+      <h2>Descubre más</h2>
+      <a href="#baron" class="placa tornillos"><img class="bb" src="img/logo-bb.png" alt=""> EL BARÓN</a>
+      <a href="#multimedia" class="placa tornillos"><img class="bb" src="img/logo-bb.png" alt=""> MULTIMEDIA</a>
+      <a href="#repertorio" class="placa tornillos"><img class="bb" src="img/logo-bb.png" alt=""> REPERTORIO</a>
+      <a href="#reserva" class="placa tornillos"><img class="bb" src="img/logo-bb.png" alt=""> RESERVA TU FECHA</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EL BARÓN ================= -->
+<section id="baron" class="bloque">
+  <div class="wrap">
+    <h2 class="titulo">El Barón</h2>
+    <div class="ornament"><i>✦</i></div>
+    <div class="bio">
+      <div class="foto-pendiente" data-foto="baron.foto"><b>BB</b>Foto de El Barón<br>(pendiente de autorización)</div>
+      <div class="texto">
+        <p class="lead" data-k="baron.frase"></p>
+        <div id="baron-parrafos"></div>
+        <div class="datos" id="baron-datos"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MULTIMEDIA ================= -->
+<section id="multimedia" class="bloque">
+  <div class="wrap">
+    <h2 class="titulo" data-k="multimedia.titulo">Escucha y mira mi trabajo</h2>
+    <div class="ornament"><i>✦</i></div>
+    <p class="sub" data-k="multimedia.subtitulo"></p>
+    <div class="tabs" role="tablist" id="media-tabs"></div>
+    <div id="media-panel"></div>
+    <p class="aviso">El contenido de esta sección se publicará a medida que El Barón autorice cada canción, video o transmisión.</p>
+  </div>
+</section>
+
+<!-- ================= REPERTORIO ================= -->
+<section id="repertorio" class="bloque">
+  <div class="wrap">
+    <h2 class="titulo">Repertorio</h2>
+    <div class="ornament"><i>✦</i></div>
+    <p class="sub" id="rep-total"></p>
+    <div class="tabs" role="tablist" id="rep-tabs"></div>
+    <div class="rep-tools"><input type="search" class="buscar" id="buscar" placeholder="Busca una canción…" aria-label="Buscar canción"></div>
+    <div id="rep-lista" style="margin-top:34px"></div>
+
+    <div class="complacencias">
+      <div class="kicker">Complacencias especiales</div>
+      <div class="ornament"><i>✦</i></div>
+      <p data-k="repertorio.complacencias"></p>
+      <a class="placa tornillos" data-wa="Hola, quiero pedir una complacencia para mi evento" target="_blank" rel="noopener">PEDIR POR WHATSAPP</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESERVA TU FECHA ================= -->
+<section id="reserva" class="bloque">
+  <div class="wrap">
+    <h2 class="titulo">Reserva tu fecha</h2>
+    <div class="ornament"><i>✦</i></div>
+    <p class="sub" data-k="reserva.subtitulo"></p>
+    <div class="servicios">
+      <div class="serv"><h3>EVENTOS</h3><ul data-lista="reserva.eventos"></ul></div>
+      <div class="serv"><h3>SHOW DE CANTO EN VIVO</h3><ul data-lista="reserva.shows"></ul></div>
+      <div class="serv dest"><h3>OPCIÓN COMPLETA</h3><ul data-lista="reserva.completa"></ul></div>
+    </div>
+    <div class="cta">
+      <div class="kicker">Comunícate al WhatsApp</div>
+      <div class="tel" data-k="contacto.whatsapp"></div>
+      <a class="placa tornillos" data-wa="Hola, quiero reservar una fecha con El Barón de Bohemia" target="_blank" rel="noopener"><img class="bb" src="img/logo-bb.png" alt=""> RESERVAR</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="mono">BB</div>
+  <div>El Barón de Bohemia · El toque musical que tu celebración merece.</div>
+</footer>
+
+<script>
+/* =====================================================================
+   El contenido de esta página vive en la carpeta /content:
+     content/sitio.json       → textos, fotos, servicios y WhatsApp
+     content/multimedia.json  → canciones, videos de eventos y lives
+     content/repertorio.json  → géneros y canciones
+   El Barón los edita desde el panel /admin (no hace falta tocar este archivo).
+   ===================================================================== */
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const get = (o, ruta) => ruta.split('.').reduce((v, k) => v == null ? v : v[k], o);
+const slug = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+const SECCIONES_MEDIA = [
+  { id:"canciones", nombre:"Canciones grabadas", icono:"♪", desc:"Interpretaciones grabadas por El Barón de Bohemia." },
+  { id:"eventos",   nombre:"Videos de eventos",  icono:"▶", desc:"Momentos de las celebraciones en las que El Barón ha cantado." },
+  { id:"lives",     nombre:"Lives",              icono:"●", desc:"Transmisiones en vivo desde sus redes sociales." },
+];
+
+function crearTabs(cont, lista, activo, onClick, conteo){
+  cont.innerHTML = lista.map(t =>
+    `<button class="tab" role="tab" data-id="${esc(t.id)}" aria-selected="${t.id===activo}">${esc(t.nombre)}${conteo?`<small>${conteo(t)}</small>`:''}</button>`
+  ).join('');
+  cont.onclick = e => { const b = e.target.closest('.tab'); if(b) onClick(b.dataset.id); };
+}
+
+/* ---------- Textos, fotos y listas del archivo sitio.json ---------- */
+function pintarSitio(S){
+  document.querySelectorAll('[data-k]').forEach(el => { const v = get(S, el.dataset.k); if(v) el.textContent = v; });
+  document.querySelectorAll('[data-lista]').forEach(el => {
+    el.innerHTML = (get(S, el.dataset.lista) || []).map(x => `<li>${esc(x)}</li>`).join('');
+  });
+  document.querySelectorAll('[data-foto]').forEach(el => {
+    const src = get(S, el.dataset.foto);
+    if(src){ el.innerHTML = `<img src="${esc(src)}" alt="${esc(S.inicio?.nombre || '')}">`; el.classList.add('con-foto'); }
+  });
+  const B = S.baron || {};
+  $('#baron-parrafos').innerHTML = (B.parrafos || []).map(p =>
+    `<p>${esc(p).replace(/«([^»]+)»/g, '<span class="cita">«$1»</span>')}</p>`).join('');
+  $('#baron-datos').innerHTML = (B.datos || []).map(d =>
+    `<div class="dato"><strong>${esc(d.numero)}</strong><span>${esc(d.texto)}</span></div>`).join('');
+  const C = S.contacto || {};
+  const numero = String(C.indicativo || '57') + String(C.whatsapp || '').replace(/\D/g,'');
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    a.href = `https://wa.me/${numero}?text=${encodeURIComponent(a.dataset.wa)}`;
+  });
+  if(S.inicio?.nombre) document.title = S.inicio.nombre;
+}
+
+/* ---------- Multimedia ---------- */
+function youtubeId(url){
+  const m = String(url||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+  return m ? m[1] : null;
+}
+function tarjetaMedia(it, icono){
+  const portada = it.portada ? `<img src="${esc(it.portada)}" alt="">` : icono;
+  let cuerpo = `<div class="slot">${portada}</div>`;
+  const yt = youtubeId(it.enlace);
+  if(it.audio) cuerpo += `<audio controls preload="none" src="${esc(it.audio)}"></audio>`;
+  if(it.video) cuerpo = `<video controls preload="metadata" src="${esc(it.video)}"${it.portada?` poster="${esc(it.portada)}"`:''}></video>`;
+  else if(yt)  cuerpo = `<iframe style="aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(it.titulo)}" allowfullscreen loading="lazy"></iframe>`;
+  const link = (it.enlace && !yt) ? `<a class="ver" href="${esc(it.enlace)}" target="_blank" rel="noopener">Ver publicación ↗</a>` : '';
+  return `<div class="media-card">${cuerpo}<div class="info"><h4>${esc(it.titulo)}</h4><p>${esc(it.detalle||'')}</p>${link}</div></div>`;
+}
+let mediaActiva = "canciones";
+function pintarMedia(M){
+  const sec = SECCIONES_MEDIA.find(m => m.id===mediaActiva);
+  crearTabs($('#media-tabs'), SECCIONES_MEDIA, mediaActiva, id => { mediaActiva=id; pintarMedia(M); });
+  const items = M[sec.id] || [];
+  const tarjetas = items.length
+    ? items.map(it => tarjetaMedia(it, sec.icono)).join('')
+    : [1,2,3].map(()=>`<div class="media-card"><div class="slot">${sec.icono}</div><div class="info"><h4>Próximamente</h4><p>Muy pronto encontrarás contenido aquí</p></div></div>`).join('');
+  $('#media-panel').innerHTML = `<p class="panel-desc">${esc(sec.desc)}</p><div class="media-grid">${tarjetas}</div>`;
+}
+
+/* ---------- Repertorio ---------- */
+let repActivo = "todos";
+function pintarRep(R){
+  const grupos = (R.generos || []).map(g => ({ id: slug(g.nombre), nombre: g.nombre, canciones: g.canciones || [] }));
+  const total = grupos.reduce((n,g)=>n+g.canciones.length,0);
+  $('#rep-total').textContent = `${total} canciones para elegir. Filtra por género o busca tu favorita.`;
+  const tabs = [{id:"todos", nombre:"Todo", canciones:{length:total}}, ...grupos];
+  crearTabs($('#rep-tabs'), tabs, repActivo, id => { repActivo=id; pintarRep(R); }, t => t.canciones.length);
+  const q = norm($('#buscar').value.trim());
+  let html = '', hallados = 0;
+  for(const g of grupos.filter(g => repActivo==="todos" || g.id===repActivo)){
+    const items = g.canciones.map((c,i)=>({c,n:i+1})).filter(x => !q || norm(x.c).includes(q));
+    if(!items.length) continue;
+    hallados += items.length;
+    html += `<div class="rep-grupo"><div class="rep-head"><h3>${esc(g.nombre)}</h3><span>${items.length} ${items.length===1?'CANCIÓN':'CANCIONES'}</span></div>
+      <ol class="canciones">${items.map(x=>`<li><em>${x.n}</em>${esc(x.c)}</li>`).join('')}</ol></div>`;
+  }
+  $('#rep-lista').innerHTML = hallados ? html
+    : `<p class="vacio">No encontramos “${esc($('#buscar').value)}” en el repertorio. ¡Puedes pedirla como complacencia especial!</p>`;
+}
+
+/* cerrar menú móvil al navegar */
+document.querySelectorAll('nav.top ul a').forEach(a => a.addEventListener('click', () => $('nav.top ul').classList.remove('abierto')));
+
+/* ---------- Carga del contenido ---------- */
+const cargar = f => fetch(`content/${f}.json`, {cache:'no-cache'}).then(r => { if(!r.ok) throw new Error(f); return r.json(); });
+Promise.all([cargar('sitio'), cargar('multimedia'), cargar('repertorio')])
+  .then(([S, M, R]) => {
+    pintarSitio(S);
+    pintarMedia(M);
+    pintarRep(R);
+    $('#buscar').addEventListener('input', () => pintarRep(R));
+  })
+  .catch(() => {
+    $('#rep-lista').innerHTML = `<p class="vacio">No se pudo cargar el contenido. Esta página debe verse desde su dirección web (no abriendo el archivo directamente).</p>`;
+  });
+}
+</script>
+</body>
+</html>
