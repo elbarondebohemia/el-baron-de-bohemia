@@ -36,7 +36,8 @@
   nav.top ul{display:flex;gap:28px;list-style:none}
   nav.top ul a{font-family:var(--serif-cap);font-size:13px;letter-spacing:2px;text-decoration:none;color:var(--texto);opacity:.8}
   nav.top ul a:hover{opacity:1;color:var(--oro-claro)}
-  .menu-btn{display:none;background:none;border:1px solid var(--oro-osc);color:var(--oro);font-family:var(--serif-cap);padding:6px 12px;cursor:pointer}
+  nav.top .menu-btn{display:none}
+  .menu-btn{font-family:var(--serif-cap);font-weight:600;font-size:13px;letter-spacing:1px;padding:4px 20px}
 
   /* ---------- Adornos ---------- */
   .ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--oro);margin:18px auto}
@@ -48,17 +49,21 @@
   .sub{text-align:center;font-style:italic;color:var(--tenue);max-width:640px;margin:0 auto}
 
   /* ---------- Placas doradas (botones) ---------- */
-  .placa{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;
-    font-family:var(--serif-cap);letter-spacing:2px;color:#2a1a08;text-decoration:none;
-    padding:16px 34px;border-radius:4px;cursor:pointer;border:1px solid #6d4c17;
-    background:linear-gradient(180deg,#f5dc9a 0%,#d6ac55 38%,#b8873a 62%,#e3bf6e 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.5);
-    transition:transform .15s, box-shadow .15s}
-  .placa:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.25),0 10px 26px rgba(212,169,79,.25)}
-  .placa .bb{height:1.9em;width:auto;flex:none;margin:-.3em 0;filter:drop-shadow(0 1px 0 rgba(255,240,200,.6)) drop-shadow(0 0 1px rgba(60,35,5,.9)) drop-shadow(0 2px 3px rgba(60,35,5,.45))}
-  .placa.tornillos::before,.placa.tornillos::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;
-    background:radial-gradient(circle at 35% 35%,#fff3c9,#7a5518);top:7px;left:8px;box-shadow:calc(100% + 0px) 0 0 transparent}
-  .placa.tornillos::after{left:auto;right:8px}
+  /* Placa de bronce cepillado tomada del boceto: img/placa.png (borde biselado y esquinas cortadas)
+     + 4 tornillos (img/tornillo.png). Se usa en TODOS los botones. */
+  .placa,.tab,.menu-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    color:#1c1106;text-decoration:none;cursor:pointer;background:none;
+    border:9px solid transparent;border-image:url(img/placa.png) 14 15 fill / 9px 10px stretch;
+    text-shadow:0 1px 0 rgba(255,232,170,.55),0 -1px 0 rgba(70,42,8,.25);
+    filter:drop-shadow(0 5px 10px rgba(0,0,0,.55));transition:transform .15s, filter .15s}
+  .placa::after,.tab::after,.menu-btn::after{content:"";position:absolute;inset:-9px;pointer-events:none;
+    --t:url(img/tornillo.png);
+    background:var(--t) left 9px top 8px/9px 9px no-repeat, var(--t) right 9px top 8px/9px 9px no-repeat,
+               var(--t) left 9px bottom 8px/9px 9px no-repeat, var(--t) right 9px bottom 8px/9px 9px no-repeat}
+  .placa:hover,.tab:hover,.menu-btn:hover{transform:translateY(-2px);filter:drop-shadow(0 8px 16px rgba(0,0,0,.6)) brightness(1.08)}
+  .placa:focus-visible,.tab:focus-visible,.menu-btn:focus-visible{outline:2px solid var(--oro-claro);outline-offset:4px}
+  .placa{font-family:var(--serif-cap);font-weight:600;letter-spacing:1.5px;padding:10px 30px 10px calc(4em + 26px);min-height:44px;font-size:19px}
+  .placa .bb{position:absolute;left:12px;top:50%;transform:translateY(-50%);height:2em;width:auto;filter:drop-shadow(0 1px 0 rgba(255,236,180,.55)) drop-shadow(0 0 1px rgba(60,35,5,.8)) drop-shadow(0 2px 2px rgba(60,35,5,.4))}
 
   /* ---------- Espacio reservado para foto ---------- */
   .foto-pendiente{border:1px dashed rgba(212,169,79,.45);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -87,9 +92,10 @@
   #descubre .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
   .agradece{font-style:italic;font-size:24px;color:var(--oro-claro);text-align:right;border-right:1px solid rgba(212,169,79,.3);padding-right:40px}
   .agradece p+p{margin-top:20px}
+  .entrar{font-size:24px;padding:14px 40px 14px calc(4em + 30px)}
   .placas{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
   .placas h2{font-weight:400;font-size:56px;color:var(--oro-claro);line-height:1}
-  .placas .placa{width:min(380px,100%);font-size:19px;padding:20px 30px}
+  .placas .placa{width:min(420px,100%);font-size:23px;padding:16px 20px 16px calc(4em + 26px);white-space:nowrap}
 
   /* ---------- Secciones ---------- */
   section.bloque{padding:100px 0}
@@ -109,11 +115,9 @@
 
   /* Pestañas */
   .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:40px 0 34px}
-  .tab{font-family:var(--serif);font-style:italic;font-size:22px;padding:12px 28px;cursor:pointer;border-radius:4px;
-    border:1px solid var(--oro-osc);background:transparent;color:var(--oro-claro);transition:all .15s}
-  .tab:hover{border-color:var(--oro)}
-  .tab[aria-selected="true"]{color:#2a1a08;border-color:#6d4c17;
-    background:linear-gradient(180deg,#f5dc9a 0%,#d6ac55 38%,#b8873a 62%,#e3bf6e 100%)}
+  .tab{font-family:var(--serif);font-style:italic;font-weight:600;font-size:21px;padding:6px 30px;min-height:44px}
+  .tab[aria-selected="false"]{filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)) brightness(.62) saturate(.8)}
+  .tab[aria-selected="false"]:hover{filter:drop-shadow(0 6px 12px rgba(0,0,0,.55)) brightness(.85)}
   .tab small{font-style:normal;font-family:var(--serif-cap);font-size:12px;opacity:.75;margin-left:6px}
 
   /* Multimedia */
@@ -165,7 +169,9 @@
     nav.top ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--negro);border-bottom:1px solid rgba(212,169,79,.2)}
     nav.top ul.abierto{display:flex}
     nav.top ul a{display:block;padding:14px 24px}
-    .menu-btn{display:block}
+    nav.top .menu-btn{display:inline-flex}
+    .placas .placa{font-size:17px;padding:12px 12px 12px calc(4em + 22px);letter-spacing:1px}
+    .tab{font-size:18px;padding:4px 20px}
     #inicio .wrap,#descubre .wrap,.bio{grid-template-columns:1fr;gap:34px}
     #inicio .foto-pendiente{max-height:46vh;width:70%;margin:0 auto;order:2}
     .agradece{text-align:center;border-right:none;padding-right:0;border-bottom:1px solid rgba(212,169,79,.3);padding-bottom:30px}
@@ -204,7 +210,7 @@
       <h1 data-k="inicio.nombre">El Barón de Bohemia</h1>
       <div class="ornament"><i>✦</i></div>
       <p class="lema" data-k="inicio.lema"></p>
-      <a href="#descubre" class="placa tornillos">ENTRAR</a>
+      <a href="#descubre" class="placa tornillos entrar"><img class="bb" src="img/logo-bb.png" alt=""> ENTRAR</a>
     </div>
   </div>
 </header>
@@ -268,7 +274,7 @@
       <div class="kicker">Complacencias especiales</div>
       <div class="ornament"><i>✦</i></div>
       <p data-k="repertorio.complacencias"></p>
-      <a class="placa tornillos" data-wa="Hola, quiero pedir una complacencia para mi evento" target="_blank" rel="noopener">PEDIR POR WHATSAPP</a>
+      <a class="placa tornillos" data-wa="Hola, quiero pedir una complacencia para mi evento" target="_blank" rel="noopener"><img class="bb" src="img/logo-bb.png" alt=""> PEDIR POR WHATSAPP</a>
     </div>
   </div>
 </section>
