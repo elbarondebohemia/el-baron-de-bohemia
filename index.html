@@ -80,7 +80,8 @@
 
   /* ---------- Inicio ---------- */
   #inicio{min-height:calc(100vh - 64px);display:grid;place-items:center;position:relative;overflow:hidden;
-    background:radial-gradient(ellipse 45% 70% at 30% 0%,rgba(241,211,145,.22),transparent 70%),
+    background:linear-gradient(180deg,transparent 78%,var(--negro) 100%),
+               radial-gradient(ellipse 45% 70% at 30% 0%,rgba(241,211,145,.22),transparent 70%),
                radial-gradient(ellipse 60% 50% at 70% 100%,rgba(138,100,36,.18),transparent 70%),var(--negro)}
   #inicio .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;padding-top:40px;padding-bottom:40px}
   #inicio .foto-pendiente{aspect-ratio:4/5;max-height:72vh}
@@ -132,6 +133,44 @@
   .media-card h4{font-weight:400;font-size:21px;color:var(--crema)}
   .media-card p{font-size:15px;color:var(--tenue);font-style:italic}
   .media-card audio,.media-card video,.media-card iframe{width:100%;display:block;border:0}
+  .media-card .slot.cuadrado{aspect-ratio:1/1}
+  .media-card iframe.slot{aspect-ratio:16/9;height:auto;border-bottom:none}
+  .media-card .yt{position:relative;width:100%;padding:0;border:0;border-bottom:1px dashed rgba(212,169,79,.3);cursor:pointer;background:#000}
+  .media-card .yt .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+    font-size:24px;color:#24170a;padding-left:4px;background:radial-gradient(circle at 35% 30%,#f8e3ac,#c99a43 60%,#8a6424);
+    box-shadow:0 4px 14px rgba(0,0,0,.6);transition:transform .15s}
+  .media-card .yt:hover .play{transform:scale(1.08)}
+  .filtro{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-10px 0 30px}
+  .chip{font-family:var(--serif);font-size:17px;font-style:italic;color:var(--oro-claro);background:transparent;cursor:pointer;
+    border:1px solid var(--oro-osc);border-radius:999px;padding:6px 16px;min-height:36px}
+  .chip:hover{border-color:var(--oro)}
+  .chip[aria-pressed="true"]{background:var(--oro);color:#1c1106;border-color:var(--oro)}
+  #descubre{position:relative;isolation:isolate}
+  #descubre::before{content:"";position:absolute;inset:0;z-index:-1;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 3%,#000 28%,#000 78%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,transparent 3%,#000 28%,#000 78%,transparent 100%);
+    background:linear-gradient(90deg,var(--negro) 0%,rgba(11,9,7,.88) 38%,rgba(11,9,7,.45) 100%), var(--fondo, none) right center/cover no-repeat}
+  #inicio .foto-pendiente.con-foto{aspect-ratio:auto;max-height:none;background:none}
+  #inicio .foto-pendiente.con-foto img{width:auto;height:auto;max-width:100%;max-height:80vh;margin:0 auto;border-radius:0;
+    /* la luz baja desde arriba: borde superior muy suave, laterales e inferior más cortos */
+    --v:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.15) 10%,rgba(0,0,0,.55) 22%,#000 38%,#000 72%,transparent 100%);
+    --h:linear-gradient(90deg,transparent 0%,#000 20%,#000 80%,transparent 100%);
+    -webkit-mask-image:var(--v),var(--h);-webkit-mask-composite:source-in;
+    mask-image:var(--v),var(--h);mask-composite:intersect}
+  /* reproductor de audio dorado */
+  .reproductor{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(212,169,79,.2);
+    background:linear-gradient(180deg,rgba(212,169,79,.08),rgba(0,0,0,0))}
+  .reproductor .boton{flex:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;
+    color:#24170a;font-size:16px;background:radial-gradient(circle at 35% 30%,#f8e3ac,#c99a43 60%,#8a6424);box-shadow:0 3px 10px rgba(0,0,0,.55)}
+  .reproductor .boton:hover{filter:brightness(1.1)}
+  .reproductor input[type=range]{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;cursor:pointer;
+    background:linear-gradient(90deg,var(--oro) var(--p,0%),rgba(212,169,79,.22) var(--p,0%))}
+  .reproductor input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#f3d48a;box-shadow:0 0 6px rgba(0,0,0,.6)}
+  .reproductor input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#f3d48a}
+  .reproductor .tiempo{flex:none;font-size:14px;color:var(--tenue);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+  .media-card .slot .sin-caratula{width:45%;height:auto;opacity:.35;object-fit:contain}
+  .bio .foto-pendiente.con-foto{aspect-ratio:auto}
+  .bio .foto-pendiente.con-foto img{height:auto;object-fit:contain;border-radius:0}
   .aviso{margin:34px auto 0;max-width:620px;text-align:center;font-size:16px;color:var(--tenue);border:1px solid rgba(212,169,79,.2);padding:12px 18px;border-radius:4px}
 
   /* Repertorio */
@@ -260,7 +299,6 @@
     <p class="sub" data-k="multimedia.subtitulo"></p>
     <div class="tabs" role="tablist" id="media-tabs"></div>
     <div id="media-panel"></div>
-    <p class="aviso">El contenido de esta sección se publicará a medida que El Barón autorice cada canción, video o transmisión.</p>
   </div>
 </section>
 
@@ -324,7 +362,8 @@ const slug = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 const SECCIONES_MEDIA = [
   { id:"canciones", nombre:"Canciones grabadas", icono:"♪", desc:"Interpretaciones grabadas por El Barón de Bohemia." },
-  { id:"eventos",   nombre:"Videos de eventos",  icono:"▶", desc:"Momentos de las celebraciones en las que El Barón ha cantado." },
+  { id:"videoclips",nombre:"Videoclips",         icono:"▶", desc:"Videos musicales de su canal oficial de YouTube." },
+  { id:"eventos",  nombre:"Videos de eventos",  icono:"▶", desc:"Momentos de las celebraciones en las que El Barón ha cantado." },
   { id:"lives",     nombre:"Lives",              icono:"●", desc:"Transmisiones en vivo desde sus redes sociales." },
 ];
 
@@ -356,6 +395,7 @@ function pintarSitio(S){
     a.href = `https://wa.me/${numero}?text=${encodeURIComponent(a.dataset.wa)}`;
   });
   if(S.inicio?.nombre) document.title = S.inicio.nombre;
+  if(S.descubre?.fondo) $('#descubre').style.setProperty('--fondo', `url("${encodeURI(S.descubre.fondo)}")`);
 }
 
 /* ---------- Multimedia ---------- */
@@ -364,25 +404,69 @@ function youtubeId(url){
   return m ? m[1] : null;
 }
 function tarjetaMedia(it, icono){
-  const portada = it.portada ? `<img src="${esc(it.portada)}" alt="">` : icono;
-  let cuerpo = `<div class="slot">${portada}</div>`;
   const yt = youtubeId(it.enlace);
-  if(it.audio) cuerpo += `<audio controls preload="none" src="${esc(it.audio)}"></audio>`;
+  const portadaSrc = it.portada || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : '');
+  const portada = portadaSrc ? `<img src="${esc(portadaSrc)}" alt="" loading="lazy">`
+    : it.audio ? `<img class="sin-caratula" src="img/logo-bb.png" alt="">` : icono;
+  let cuerpo = `<div class="slot${it.audio ? ' cuadrado' : ''}">${portada}</div>`;
+  if(it.audio) cuerpo += `<div class="reproductor"><button class="boton" aria-label="Reproducir ${esc(it.titulo)}">▶</button>`
+    + `<input type="range" min="0" max="100" step="0.1" value="0" aria-label="Avance"><span class="tiempo">0:00</span>`
+    + `<audio preload="none" src="${esc(it.audio)}"></audio></div>`;
   if(it.video) cuerpo = `<video controls preload="metadata" src="${esc(it.video)}"${it.portada?` poster="${esc(it.portada)}"`:''}></video>`;
-  else if(yt)  cuerpo = `<iframe style="aspect-ratio:16/9" src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(it.titulo)}" allowfullscreen loading="lazy"></iframe>`;
+  /* YouTube: se muestra la miniatura y el reproductor se carga solo al tocarla */
+  else if(yt)  cuerpo = `<button class="slot yt" data-yt="${yt}" aria-label="Reproducir ${esc(it.titulo)}">${portada}<span class="play">▶</span></button>`;
   const link = (it.enlace && !yt) ? `<a class="ver" href="${esc(it.enlace)}" target="_blank" rel="noopener">Ver publicación ↗</a>` : '';
   return `<div class="media-card">${cuerpo}<div class="info"><h4>${esc(it.titulo)}</h4><p>${esc(it.detalle||'')}</p>${link}</div></div>`;
 }
-let mediaActiva = "canciones";
+let mediaActiva = "canciones", generoActivo = "Todas";
 function pintarMedia(M){
   const sec = SECCIONES_MEDIA.find(m => m.id===mediaActiva);
-  crearTabs($('#media-tabs'), SECCIONES_MEDIA, mediaActiva, id => { mediaActiva=id; pintarMedia(M); });
-  const items = M[sec.id] || [];
+  crearTabs($('#media-tabs'), SECCIONES_MEDIA, mediaActiva, id => { mediaActiva=id; generoActivo="Todas"; pintarMedia(M); },
+    t => (M[t.id] || []).length || '');
+  let items = M[sec.id] || [];
+  /* filtro por género (solo si los elementos tienen género) */
+  const generos = [...new Set(items.map(it => it.genero).filter(Boolean))];
+  let filtro = '';
+  if(generos.length > 1){
+    filtro = `<div class="filtro">${['Todas', ...generos].map(g =>
+      `<button class="chip" aria-pressed="${g===generoActivo}" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div>`;
+    if(generoActivo !== "Todas") items = items.filter(it => it.genero === generoActivo);
+  }
   const tarjetas = items.length
     ? items.map(it => tarjetaMedia(it, sec.icono)).join('')
     : [1,2,3].map(()=>`<div class="media-card"><div class="slot">${sec.icono}</div><div class="info"><h4>Próximamente</h4><p>Muy pronto encontrarás contenido aquí</p></div></div>`).join('');
-  $('#media-panel').innerHTML = `<p class="panel-desc">${esc(sec.desc)}</p><div class="media-grid">${tarjetas}</div>`;
+  const panel = $('#media-panel');
+  panel.innerHTML = `<p class="panel-desc">${esc(sec.desc)}</p>${filtro}<div class="media-grid">${tarjetas}</div>`;
+  panel.onclick = e => {
+    const chip = e.target.closest('.chip');
+    if(chip){ generoActivo = chip.dataset.g; pintarMedia(M); return; }
+    const yt = e.target.closest('.yt');
+    if(yt) yt.outerHTML = `<iframe class="slot" src="https://www.youtube-nocookie.com/embed/${yt.dataset.yt}?autoplay=1" title="Video" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+  };
 }
+/* solo una canción sonando a la vez */
+document.addEventListener('play', e => {
+  document.querySelectorAll('audio, video').forEach(a => { if(a !== e.target) a.pause(); });
+}, true);
+/* reproductor dorado: botón, barra y tiempo */
+const mmss = s => isFinite(s) ? `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}` : '0:00';
+document.addEventListener('click', e => {
+  const b = e.target.closest('.reproductor .boton'); if(!b) return;
+  const a = b.parentElement.querySelector('audio');
+  a.paused ? a.play() : a.pause();
+});
+document.addEventListener('input', e => {
+  if(!e.target.matches('.reproductor input[type=range]')) return;
+  const a = e.target.parentElement.querySelector('audio');
+  if(isFinite(a.duration) && a.duration > 0) a.currentTime = e.target.value / 100 * a.duration;
+});
+['play','pause','ended','timeupdate','loadedmetadata'].forEach(ev => document.addEventListener(ev, e => {
+  const r = e.target.closest?.('.reproductor'); if(!r) return;
+  const a = e.target, rango = r.querySelector('input'), d = isFinite(a.duration) && a.duration > 0, p = d ? a.currentTime / a.duration * 100 : 0;
+  r.querySelector('.boton').textContent = a.paused ? '▶' : '❚❚';
+  rango.value = p; rango.style.setProperty('--p', p + '%');
+  r.querySelector('.tiempo').textContent = d ?`${mmss(a.currentTime)} / ${mmss(a.duration)}` : mmss(a.currentTime);
+}, true));
 
 /* ---------- Repertorio ---------- */
 let repActivo = "todos";

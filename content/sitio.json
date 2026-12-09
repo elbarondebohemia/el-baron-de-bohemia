@@ -1,13 +1,14 @@
 {
   "inicio": {
     "bienvenida": "Bienvenidos a la página de",
-    "nombre": "El Barón",
+    "nombre": "El Barón de Bohemia",
     "lema": "El toque musical que tu celebración merece.",
-    "foto": "/media/uploads/aaa.jpg"
+    "foto": "media/uploads/fotos/foto-principal.jpg"
   },
   "descubre": {
     "agradecimiento": "Aprovecho para agradecerte por elegirme y permitirme llevar a tu velada íntima, la calidez de la bohemia.",
-    "generos": "Boleros, valses, pasillos, bambucos, tangos, zambas, baladas y rancheras es lo que te ofrezco."
+    "generos": "Boleros, valses, pasillos, bambucos, tangos, zambas, baladas y rancheras es lo que te ofrezco.",
+    "fondo": "media/uploads/fotos/fondo-salon.jpg"
   },
   "baron": {
     "frase": "Una historia que se canta con el alma.",
@@ -19,20 +20,11 @@
       "Su propósito es trascender en el tiempo, haciendo de cada canción una experiencia y de cada presentación un recuerdo inolvidable."
     ],
     "datos": [
-      {
-        "numero": "+200",
-        "texto": "Interpretaciones"
-      },
-      {
-        "numero": "+3",
-        "texto": "Años cantándole al Eje Cafetero"
-      },
-      {
-        "numero": "8",
-        "texto": "Géneros musicales"
-      }
+      { "numero": "+200", "texto": "Interpretaciones" },
+      { "numero": "+3", "texto": "Años cantándole al Eje Cafetero" },
+      { "numero": "8", "texto": "Géneros musicales" }
     ],
-    "foto": ""
+    "foto": "media/uploads/fotos/foto-baron.png"
   },
   "multimedia": {
     "titulo": "Escucha y mira mi trabajo",
@@ -43,27 +35,9 @@
   },
   "reserva": {
     "subtitulo": "Canciones que abrazan el alma y despiertan recuerdos.",
-    "eventos": [
-      "Cumpleaños",
-      "Bodas",
-      "Reencuentros",
-      "Celebraciones familiares",
-      "Eventos corporativos"
-    ],
-    "shows": [
-      "Show Tango",
-      "Show Ranchero",
-      "Show de Baladas",
-      "Show Variado",
-      "Canto con pistas"
-    ],
-    "completa": [
-      "Show de canto en vivo",
-      "Sonido profesional",
-      "Luces",
-      "DJ para los intermedios",
-      "Hasta 200 personas"
-    ]
+    "eventos": ["Cumpleaños", "Bodas", "Reencuentros", "Celebraciones familiares", "Eventos corporativos"],
+    "shows": ["Show Tango", "Show Ranchero", "Show de Baladas", "Show Variado", "Canto con pistas"],
+    "completa": ["Show de canto en vivo", "Sonido profesional", "Luces", "DJ para los intermedios", "Hasta 200 personas"]
   },
   "contacto": {
     "whatsapp": "321 766 60 16",
