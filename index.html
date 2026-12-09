@@ -110,6 +110,12 @@
   .bio .texto p{font-style:italic;font-size:22px;text-align:justify;hyphens:auto}
   .bio .texto p+p{margin-top:18px}
   .bio .lead{font-size:30px!important;color:var(--oro-claro);text-align:left!important}
+  .narracion{margin:22px 0 26px;max-width:540px}
+  .narracion .placa{width:100%;cursor:pointer;font-size:clamp(14px,3.9vw,18px);letter-spacing:1px;line-height:1.25;justify-content:flex-start;text-align:left;padding-right:52px}
+  .narracion .icono{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:16px}
+  .narracion .avance{height:3px;margin:10px 6px 0;background:rgba(212,169,79,.2);border-radius:3px;overflow:hidden;opacity:0;transition:opacity .3s}
+  .narracion .avance div{height:100%;width:0;background:var(--oro)}
+  .narracion.activa .avance{opacity:1}
   .cita{font-family:var(--serif-cap);color:var(--oro);font-style:normal;letter-spacing:1px}
   .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
   .dato{border-top:1px solid var(--oro-osc);padding-top:12px}
@@ -284,6 +290,11 @@
       <div class="foto-pendiente" data-foto="baron.foto"><img class="marca" src="img/logo-bb.png" alt="">Foto de El Barón<br>(pendiente de autorización)</div>
       <div class="texto">
         <p class="lead" data-k="baron.frase"></p>
+        <div class="narracion" id="narracion" hidden>
+          <button class="placa tornillos" type="button" aria-pressed="false"><img class="bb" src="img/logo-bb.png" alt=""> <span>Narración Historia del Barón</span> <i class="icono">▶</i></button>
+          <div class="avance"><div></div></div>
+          <audio preload="none"></audio>
+        </div>
         <div id="baron-parrafos"></div>
         <div class="datos" id="baron-datos"></div>
       </div>
@@ -385,6 +396,23 @@ function pintarSitio(S){
     if(src){ el.innerHTML = `<img src="${esc(src)}" alt="${esc(S.inicio?.nombre || '')}">`; el.classList.add('con-foto'); }
   });
   const B = S.baron || {};
+  /* botón de narración de la historia */
+  const nar = $('#narracion');
+  if(B.narracion){
+    const audio = nar.querySelector('audio'), btn = nar.querySelector('button');
+    audio.src = B.narracion; nar.hidden = false;
+    btn.onclick = () => audio.paused ? audio.play() : audio.pause();
+    const marcar = () => {
+      btn.setAttribute('aria-pressed', !audio.paused);
+      nar.querySelector('.icono').textContent = audio.paused ? '▶' : '❚❚';
+      nar.classList.toggle('activa', audio.currentTime > 0 && !audio.ended);
+    };
+    ['play','pause','ended'].forEach(ev => audio.addEventListener(ev, marcar));
+    audio.addEventListener('timeupdate', () => {
+      const d = audio.duration;
+      nar.querySelector('.avance div').style.width = (isFinite(d) && d ? audio.currentTime / d * 100 : 0) + '%';
+    });
+  } else nar.hidden = true;
   $('#baron-parrafos').innerHTML = (B.parrafos || []).map(p =>
     `<p>${esc(p).replace(/«([^»]+)»/g, '<span class="cita">«$1»</span>')}</p>`).join('');
   $('#baron-datos').innerHTML = (B.datos || []).map(d =>
