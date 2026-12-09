@@ -1,6 +1,6 @@
 {
   "inicio": {
-    "bienvenida": "Bienvenidos a la página de",
+    "bienvenida": "Bienvenidos a la página",
     "nombre": "El Barón de Bohemia",
     "lema": "El toque musical que tu celebración merece.",
     "foto": ""
@@ -19,9 +19,18 @@
       "Su propósito es trascender en el tiempo, haciendo de cada canción una experiencia y de cada presentación un recuerdo inolvidable."
     ],
     "datos": [
-      { "numero": "+200", "texto": "Interpretaciones" },
-      { "numero": "+3", "texto": "Años cantándole al Eje Cafetero" },
-      { "numero": "8", "texto": "Géneros musicales" }
+      {
+        "numero": "+200",
+        "texto": "Interpretaciones"
+      },
+      {
+        "numero": "+3",
+        "texto": "Años cantándole al Eje Cafetero"
+      },
+      {
+        "numero": "8",
+        "texto": "Géneros musicales"
+      }
     ],
     "foto": ""
   },
@@ -34,9 +43,27 @@
   },
   "reserva": {
     "subtitulo": "Canciones que abrazan el alma y despiertan recuerdos.",
-    "eventos": ["Cumpleaños", "Bodas", "Reencuentros", "Celebraciones familiares", "Eventos corporativos"],
-    "shows": ["Show Tango", "Show Ranchero", "Show de Baladas", "Show Variado", "Canto con pistas"],
-    "completa": ["Show de canto en vivo", "Sonido profesional", "Luces", "DJ para los intermedios", "Hasta 200 personas"]
+    "eventos": [
+      "Cumpleaños",
+      "Bodas",
+      "Reencuentros",
+      "Celebraciones familiares",
+      "Eventos corporativos"
+    ],
+    "shows": [
+      "Show Tango",
+      "Show Ranchero",
+      "Show de Baladas",
+      "Show Variado",
+      "Canto con pistas"
+    ],
+    "completa": [
+      "Show de canto en vivo",
+      "Sonido profesional",
+      "Luces",
+      "DJ para los intermedios",
+      "Hasta 200 personas"
+    ]
   },
   "contacto": {
     "whatsapp": "321 766 60 16",
