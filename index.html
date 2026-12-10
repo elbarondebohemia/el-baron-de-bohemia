@@ -372,9 +372,9 @@ const get = (o, ruta) => ruta.split('.').reduce((v, k) => v == null ? v : v[k], 
 const slug = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 const SECCIONES_MEDIA = [
-  { id:"canciones", nombre:"Canciones grabadas", icono:"♪", desc:"Interpretaciones grabadas por El Barón de Bohemia." },
-  { id:"videoclips",nombre:"Videoclips",         icono:"▶", desc:"Videos musicales de su canal oficial de YouTube." },
-  { id:"eventos",  nombre:"Videos de eventos",  icono:"▶", desc:"Momentos de las celebraciones en las que El Barón ha cantado." },
+  { id:"canciones", nombre:"Canciones", icono:"♪", desc:"Interpretaciones grabadas por El Barón de Bohemia." },
+  { id:"videoclips",nombre:"Videos",         icono:"▶", desc:"Videos musicales de su canal oficial de YouTube." },
+  { id:"eventos",  nombre:"Eventos",  icono:"▶", desc:"Momentos de las celebraciones en las que El Barón ha cantado." },
 ];
 
 function crearTabs(cont, lista, activo, onClick, conteo){
