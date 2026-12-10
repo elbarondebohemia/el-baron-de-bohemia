@@ -21,24 +21,51 @@
       "Su propósito es trascender en el tiempo, haciendo de cada canción una experiencia y de cada presentación un recuerdo inolvidable."
     ],
     "datos": [
-      { "numero": "+200", "texto": "Interpretaciones" },
-      { "numero": "+3", "texto": "Años cantándole al Eje Cafetero" },
-      { "numero": "8", "texto": "Géneros musicales" }
+      {
+        "numero": "+200",
+        "texto": "Interpretaciones"
+      },
+      {
+        "numero": "+3",
+        "texto": "Años cantándole al Eje Cafetero"
+      },
+      {
+        "numero": "8",
+        "texto": "Géneros musicales"
+      }
     ],
     "foto": "media/uploads/fotos/foto-baron.png"
   },
   "multimedia": {
     "titulo": "Escucha y mira mi trabajo",
-    "subtitulo": "Canciones grabadas, momentos de sus presentaciones y transmisiones en vivo."
+    "subtitulo": "La bohemia también se mira, se escucha y se siente. Descubre aquí algunos momentos, canciones y experiencias que dan vida al universo de El Barón de Bohemia."
   },
   "repertorio": {
     "complacencias": "Si deseas una canción especial, indícanos con treinta días de antelación a tu evento el nombre de la canción o canciones que quieres escuchar en la presentación en vivo de El Barón de Bohemia."
   },
   "reserva": {
     "subtitulo": "Canciones que abrazan el alma y despiertan recuerdos.",
-    "eventos": ["Cumpleaños", "Bodas", "Reencuentros", "Celebraciones familiares", "Eventos corporativos"],
-    "shows": ["Show Tango", "Show Ranchero", "Show de Baladas", "Show Variado", "Canto con pistas"],
-    "completa": ["Show de canto en vivo", "Sonido profesional", "Luces", "DJ para los intermedios", "Hasta 200 personas"]
+    "eventos": [
+      "Cumpleaños",
+      "Bodas",
+      "Reencuentros",
+      "Celebraciones familiares",
+      "Eventos corporativos"
+    ],
+    "shows": [
+      "Show Tango",
+      "Show Ranchero",
+      "Show de Baladas",
+      "Show Variado",
+      "Canto con pistas"
+    ],
+    "completa": [
+      "Show de canto en vivo",
+      "Sonido profesional",
+      "Luces",
+      "DJ para los intermedios",
+      "Hasta 200 personas"
+    ]
   },
   "contacto": {
     "whatsapp": "321 766 60 16",
