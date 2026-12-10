@@ -232,6 +232,8 @@
     .datos{grid-template-columns:1fr 1fr 1fr}
     section.bloque{padding:70px 0}
   }
+  /* respeta los saltos de línea hechos con Shift+Enter en el modo edición */
+  :where([data-k], #baron-parrafos p, [data-lista] li, .media-card h3, .media-card p){white-space:pre-line}
 </style>
 </head>
 <body>

@@ -61,7 +61,10 @@ document.head.appendChild(estilo);
 
 /* ---------------- utilidades ---------------- */
 const poner = (obj, ruta, v) => { const k = ruta.split('.'); let o = obj; k.slice(0, -1).forEach(x => o = (o[x] ??= {})); o[k.at(-1)] = v; };
-const texto = el => el.textContent.replace(/\s+/g, ' ').trim();
+/* lee el texto conservando los saltos de línea (Shift+Enter) */
+const crudo = n => n.nodeType === 3 ? n.data : n.nodeName === 'BR' ? '\n'
+  : [...n.childNodes].map(crudo).join('') + (/^(DIV|P)$/.test(n.nodeName) && n.parentNode?.isContentEditable ? '\n' : '');
+const texto = el => crudo(el).replace(/\r/g, '').replace(/[ \t ]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 function marcar(archivo){ cambiados.add(archivo); barra(); }
 function aviso(msg, ms = 4500){
   $('.ed-aviso')?.remove();
@@ -82,7 +85,15 @@ function editable(el, alCambiar, { enter } = {}){
   el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
   el.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, e.clipboardData.getData('text/plain')); });
   el.addEventListener('keydown', e => {
-    if(e.key === 'Enter'){ e.preventDefault(); enter ? enter(e) : el.blur(); }
+    if(e.key !== 'Enter') return;
+    e.preventDefault();
+    if(e.shiftKey){
+      /* Shift+Enter: salto de línea dentro del mismo texto */
+      document.execCommand('insertLineBreak');
+      alCambiar(texto(el));
+      return;
+    }
+    enter ? enter(e) : el.blur();
   });
   el.addEventListener('input', () => alCambiar(texto(el)));
 }
@@ -379,14 +390,14 @@ function iniciarSesion(){
 }
 async function subirAGithub(token, archivos){
   const api = async (ruta, opciones = {}) => {
-    const r = await fetch(`https://api.github.com/repos/${REPO}${ruta}`, { ...opciones,
+    /* cache: 'no-store' → nunca usar una respuesta guardada (GitHub las deja en caché 60 s
+       y con una versión vieja de la rama el guardado falla con 422) */
+    const r = await fetch(`https://api.github.com/repos/${REPO}${ruta}`, { ...opciones, cache: 'no-store',
       headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } });
     if(r.status === 401){ sessionStorage.removeItem('bb-token'); throw new Error('La sesión expiró. Vuelve a guardar para iniciar sesión.'); }
-    if(!r.ok) throw new Error(`GitHub respondió ${r.status}: ${(await r.json().catch(() => ({}))).message || ''}`);
+    if(!r.ok){ const e = new Error(`GitHub respondió ${r.status}: ${(await r.json().catch(() => ({}))).message || ''}`); e.status = r.status; throw e; }
     return r.json();
   };
-  const ref = await api(`/git/ref/heads/${RAMA}`);
-  const base = await api(`/git/commits/${ref.object.sha}`);
   const arbol = [];
   let n = 0;
   for(const a of archivos){
@@ -394,10 +405,22 @@ async function subirAGithub(token, archivos){
     const blob = await api('/git/blobs', { method: 'POST', body: JSON.stringify({ content: await aBase64(a.datos), encoding: 'base64' }) });
     arbol.push({ path: a.ruta, mode: '100644', type: 'blob', sha: blob.sha });
   }
-  const tree = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree: arbol }) });
-  const commit = await api('/git/commits', { method: 'POST', body: JSON.stringify({
-    message: `Cambios desde el modo edición (${new Date().toLocaleString('es-CO')})`, tree: tree.sha, parents: [ref.object.sha] }) });
-  await api(`/git/refs/heads/${RAMA}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
+  /* si la rama cambió mientras tanto (otro guardado), se reintenta sobre la versión nueva */
+  for(let intento = 1; ; intento++){
+    estado('Publicando…');
+    const ref = await api(`/git/ref/heads/${RAMA}`);
+    const base = await api(`/git/commits/${ref.object.sha}`);
+    const tree = await api('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree: arbol }) });
+    const commit = await api('/git/commits', { method: 'POST', body: JSON.stringify({
+      message: `Cambios desde el modo edición (${new Date().toLocaleString('es-CO')})`, tree: tree.sha, parents: [ref.object.sha] }) });
+    try {
+      await api(`/git/refs/heads/${RAMA}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
+      return;
+    } catch(err){
+      if(err.status !== 422 || intento >= 4) throw err;
+      await new Promise(r => setTimeout(r, 1500 * intento));
+    }
+  }
 }
 async function guardar(){
   const archivos = archivosParaGuardar();
