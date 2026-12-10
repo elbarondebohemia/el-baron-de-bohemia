@@ -189,9 +189,8 @@
   .rep-head h3{font-weight:400;font-style:italic;font-size:36px;color:var(--oro-claro)}
   .rep-head span{font-family:var(--serif-cap);font-size:13px;letter-spacing:2px;color:var(--tenue)}
   .rep-grupo+.rep-grupo{margin-top:46px}
-  ol.canciones{columns:3 240px;column-gap:40px;list-style:none;counter-reset:n}
+  ol.canciones{columns:3 240px;column-gap:40px;list-style:none}
   ol.canciones li{break-inside:avoid;padding:6px 0;border-bottom:1px solid rgba(212,169,79,.08);display:flex;gap:12px;font-size:20px}
-  ol.canciones li em{font-style:normal;font-family:var(--serif-cap);font-size:13px;color:var(--oro);min-width:28px;padding-top:5px}
   .vacio{text-align:center;font-style:italic;color:var(--tenue);padding:30px}
   .complacencias{margin-top:60px;text-align:center;padding:34px;border:1px solid rgba(212,169,79,.3);border-radius:6px;
     background:linear-gradient(180deg,rgba(138,100,36,.15),transparent)}
@@ -498,21 +497,29 @@ document.addEventListener('input', e => {
 
 /* ---------- Repertorio ---------- */
 let repActivo = "todos";
+/* compara dos canciones por orden alfabético, sin importar tildes, mayúsculas ni signos iniciales (¿ ¡ "); las vacías van al final */
+const claveOrden = s => String(s ?? '').trim().replace(/^[^\p{L}\p{N}]+/u, '');
+function alfabetico(a, b){
+  const x = claveOrden(a), y = claveOrden(b);
+  if(!x || !y) return !x - !y;
+  return x.localeCompare(y, 'es', { sensitivity: 'base', numeric: true });
+}
 function pintarRep(R){
   const grupos = (R.generos || []).map(g => ({ id: slug(g.nombre), nombre: g.nombre, canciones: g.canciones || [] }));
   const total = grupos.reduce((n,g)=>n+g.canciones.length,0);
   $('#rep-total').textContent = `${total} canciones para elegir. Filtra por género o busca tu favorita.`;
   const tabs = [{id:"todos", nombre:"Todo", canciones:{length:total}}, ...grupos];
-  crearTabs($('#rep-tabs'), tabs, repActivo, id => { repActivo=id; pintarRep(R); }, t => t.canciones.length);
+  crearTabs($('#rep-tabs'), tabs, repActivo, id => { repActivo=id; pintarRep(R); });
   const q = norm($('#buscar').value.trim());
   let html = '', hallados = 0;
   grupos.forEach((g, gi) => g.gi = gi);
   for(const g of grupos.filter(g => repActivo==="todos" || g.id===repActivo)){
-    const items = g.canciones.map((c,i)=>({c,n:i+1})).filter(x => !q || norm(x.c).includes(q));
+    /* orden alfabético (n = posición real en el archivo, para el modo edición) */
+    const items = g.canciones.map((c,i)=>({c,n:i+1})).filter(x => !q || norm(x.c).includes(q)).sort((a,b) => alfabetico(a.c, b.c));
     if(!items.length && !document.body.classList.contains('editando')) continue;
     hallados += items.length || 1;
     html += `<div class="rep-grupo" data-g="${g.gi}"><div class="rep-head"><h3>${esc(g.nombre)}</h3><span>${items.length} ${items.length===1?'CANCIÓN':'CANCIONES'}</span></div>
-      <ol class="canciones">${items.map(x=>`<li data-i="${x.n-1}"><em>${x.n}</em><span class="nombre">${esc(x.c)}</span></li>`).join('')}</ol></div>`;
+      <ol class="canciones">${items.map(x=>`<li data-i="${x.n-1}"><span class="nombre">${esc(x.c)}</span></li>`).join('')}</ol></div>`;
   }
   $('#rep-lista').innerHTML = hallados ? html
     : `<p class="vacio">No encontramos “${esc($('#buscar').value)}” en el repertorio. ¡Puedes pedirla como complacencia especial!</p>`;
@@ -530,7 +537,7 @@ Promise.all([cargar('sitio'), cargar('multimedia'), cargar('repertorio')])
     pintarRep(R);
     $('#buscar').addEventListener('input', () => pintarRep(R));
     /* modo edición visual: /admin lleva a esta página con ?editar */
-    window.BB = { S, M, R, pintarSitio, pintarMedia, pintarRep, SECCIONES_MEDIA, youtubeId, slug, esc };
+    window.BB = { S, M, R, pintarSitio, pintarMedia, pintarRep, SECCIONES_MEDIA, youtubeId, slug, esc, alfabetico };
     if(new URLSearchParams(location.search).has('editar')){
       const s = document.createElement('script'); s.src = 'admin/editor.js?v=' + Date.now(); document.body.appendChild(s);
     }

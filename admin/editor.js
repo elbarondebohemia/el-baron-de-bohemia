@@ -303,7 +303,14 @@ function decorarMedia(){
 /* ================= REPERTORIO (repertorio.json) ================= */
 function repintarRep(enfocar){
   BB.pintarRep(R);
-  if(enfocar){ const el = $(`#rep-lista .rep-grupo[data-g="${enfocar[0]}"] li[data-i="${enfocar[1]}"] .nombre`); el?.focus(); }
+  /* se enfoca después de que la lista nueva quedó lista para editar */
+  if(enfocar) setTimeout(() => {
+    const el = $(`#rep-lista .rep-grupo[data-g="${enfocar[0]}"] li[data-i="${enfocar[1]}"] .nombre`);
+    if(!el) return;
+    el.focus(); el.scrollIntoView({ block: 'nearest' });
+    const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }, 0);
 }
 function decorarRep(){
   $$('#rep-lista .rep-grupo').forEach(grupo => {
@@ -316,6 +323,18 @@ function decorarRep(){
       });
       nom.addEventListener('keydown', e => {
         if(e.key === 'Backspace' && !texto(nom)){ e.preventDefault(); gen.canciones.splice(i, 1); marcar('repertorio'); repintarRep([g, Math.max(0, i - 1)]); }
+      });
+      /* al terminar de escribir una canción, la lista se vuelve a ordenar alfabéticamente */
+      nom.addEventListener('focus', () => { nom.dataset.antes = texto(nom); });
+      nom.addEventListener('blur', () => {
+        if(texto(nom) === nom.dataset.antes) return;
+        setTimeout(() => {
+          if(!nom.isConnected) return;
+          /* si el cursor pasó a otra canción, se mantiene en ella después de reordenar */
+          const otro = document.activeElement?.closest?.('#rep-lista li');
+          const sig = otro ? [+otro.closest('.rep-grupo').dataset.g, +otro.dataset.i] : null;
+          repintarRep(sig);
+        }, 0);
       });
       const x = boton('✕', () => { gen.canciones.splice(i, 1); marcar('repertorio'); repintarRep(); }, 'ed-x');
       x.className = 'ed-x'; x.title = 'Quitar canción';
@@ -354,7 +373,7 @@ const limpiar = {
     return s;
   },
   multimedia: () => M,
-  repertorio: () => ({ ...R, generos: R.generos.map(g => ({ ...g, canciones: g.canciones.map(c => c.trim()).filter(Boolean) })) }),
+  repertorio: () => ({ ...R, generos: R.generos.map(g => ({ ...g, canciones: g.canciones.map(c => c.trim()).filter(Boolean).sort(BB.alfabetico) })) }),
 };
 function archivosParaGuardar(){
   const out = [];
