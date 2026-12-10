@@ -1,0 +1,14 @@
+// Configuración del sitio en Cloudflare Workers (gratis).
+// La página se publica sola cada vez que hay un cambio en GitHub (rama main).
+{
+  "name": "el-baron-de-bohemia",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // conserva las variables puestas en el panel de Cloudflare al publicar
+  "keep_vars": true,
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/auth", "/callback"]
+  }
+}

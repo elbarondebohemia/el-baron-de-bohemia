@@ -1,0 +1,9 @@
+# Archivos que NO se publican como parte de la página
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+worker
+node_modules
+.wrangler
+GUIA_PUBLICACION.md
