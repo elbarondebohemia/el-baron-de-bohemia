@@ -360,7 +360,7 @@
 /* =====================================================================
    El contenido de esta página vive en la carpeta /content:
      content/sitio.json       → textos, fotos, servicios y WhatsApp
-     content/multimedia.json  → canciones, videos de eventos y lives
+     content/multimedia.json  → canciones, videoclips y videos de eventos
      content/repertorio.json  → géneros y canciones
    El Barón los edita desde el panel /admin (no hace falta tocar este archivo).
    ===================================================================== */
@@ -375,7 +375,6 @@ const SECCIONES_MEDIA = [
   { id:"canciones", nombre:"Canciones grabadas", icono:"♪", desc:"Interpretaciones grabadas por El Barón de Bohemia." },
   { id:"videoclips",nombre:"Videoclips",         icono:"▶", desc:"Videos musicales de su canal oficial de YouTube." },
   { id:"eventos",  nombre:"Videos de eventos",  icono:"▶", desc:"Momentos de las celebraciones en las que El Barón ha cantado." },
-  { id:"lives",     nombre:"Lives",              icono:"●", desc:"Transmisiones en vivo desde sus redes sociales." },
 ];
 
 function crearTabs(cont, lista, activo, onClick, conteo){
@@ -449,8 +448,7 @@ function tarjetaMedia(it, icono){
 let mediaActiva = "canciones", generoActivo = "Todas";
 function pintarMedia(M){
   const sec = SECCIONES_MEDIA.find(m => m.id===mediaActiva);
-  crearTabs($('#media-tabs'), SECCIONES_MEDIA, mediaActiva, id => { mediaActiva=id; generoActivo="Todas"; pintarMedia(M); },
-    t => (M[t.id] || []).length || '');
+  crearTabs($('#media-tabs'), SECCIONES_MEDIA, mediaActiva, id => { mediaActiva=id; generoActivo="Todas"; pintarMedia(M); });
   let items = (M[sec.id] || []).map((it, i) => ({...it, _i: i}));
   /* filtro por género (solo si los elementos tienen género) */
   const generos = [...new Set(items.map(it => it.genero).filter(Boolean))];

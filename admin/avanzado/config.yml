@@ -89,7 +89,7 @@ collections:
     label: "Multimedia"
     files:
       - name: multimedia
-        label: "Canciones, videos y lives"
+        label: "Canciones y videos"
         file: "content/multimedia.json"
         fields:
           - label: "Canciones grabadas"
@@ -125,15 +125,6 @@ collections:
               - { label: "Detalle (lugar, fecha…)", name: detalle, widget: string, required: false }
               - { label: "Enlace de YouTube, Facebook o Instagram", name: enlace, widget: string, required: false }
               - { label: "O subir un video corto (mp4)", name: video, widget: file, required: false }
-              - { label: "Imagen de portada", name: portada, widget: image, required: false }
-          - label: "Lives"
-            name: lives
-            widget: list
-            summary: "{{fields.titulo}}"
-            fields:
-              - { label: "Título", name: titulo, widget: string }
-              - { label: "Detalle (red social, fecha…)", name: detalle, widget: string, required: false }
-              - { label: "Enlace del live", name: enlace, widget: string }
               - { label: "Imagen de portada", name: portada, widget: image, required: false }
 
   # ------------------------------------------------------------------
