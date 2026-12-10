@@ -6,6 +6,13 @@
   <meta name="robots" content="noindex">
   <title>Panel de El Barón de Bohemia</title></head>
 <body>
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://cdn.jsdelivr.net/npm/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // Fuera de Netlify (Cloudflare Pages) el inicio de sesión usa las funciones /auth y /callback del propio sitio.
+    var backend = { name: 'github', repo: 'elbarondebohemia/el-baron-de-bohemia', branch: 'main' };
+    if (!location.hostname.endsWith('netlify.app') && location.hostname !== 'localhost') backend.base_url = location.origin;
+    CMS.init({ config: { backend: backend } });
+  </script>
 </body>
 </html>

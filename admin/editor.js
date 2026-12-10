@@ -367,12 +367,14 @@ const aBase64 = blob => new Promise((ok, mal) => {
   const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = mal; r.readAsDataURL(blob);
 });
 
-/* inicio de sesión con GitHub a través de Netlify (el mismo que usa el panel avanzado) */
+/* inicio de sesión con GitHub: en Netlify usa su servicio; en Cloudflare Pages usa
+   las funciones propias del sitio (/auth y /callback, carpeta functions/) */
 function iniciarSesion(){
   const guardado = sessionStorage.getItem('bb-token');
   if(guardado) return Promise.resolve(guardado);
-  const base = 'https://api.netlify.com';
-  const w = window.open(`${base}/auth?provider=github&site_id=${location.hostname}&scope=repo`, 'Netlify Authorization', 'width=960,height=640');
+  const enNetlify = location.hostname.endsWith('netlify.app');
+  const base = enNetlify ? 'https://api.netlify.com' : location.origin;
+  const w = window.open(`${base}/auth?provider=github&site_id=${location.hostname}&scope=repo`, 'Iniciar sesión con GitHub', 'width=960,height=640');
   return new Promise((ok, mal) => {
     const escuchar = e => {
       if(e.origin !== base || typeof e.data !== 'string') return;
