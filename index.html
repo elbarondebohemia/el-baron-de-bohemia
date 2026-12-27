@@ -451,6 +451,8 @@ function pintarMedia(M){
   const sec = SECCIONES_MEDIA.find(m => m.id===mediaActiva);
   crearTabs($('#media-tabs'), SECCIONES_MEDIA, mediaActiva, id => { mediaActiva=id; generoActivo="Todas"; pintarMedia(M); });
   let items = (M[sec.id] || []).map((it, i) => ({...it, _i: i}));
+  /* las canciones se muestran en orden alfabético (_i = posición real, para el modo edición) */
+  if(sec.id === 'canciones') items.sort((a, b) => alfabetico(a.titulo, b.titulo));
   /* filtro por género (solo si los elementos tienen género) */
   const generos = [...new Set(items.map(it => it.genero).filter(Boolean))];
   let filtro = '';
@@ -507,7 +509,7 @@ function alfabetico(a, b){
 function pintarRep(R){
   const grupos = (R.generos || []).map(g => ({ id: slug(g.nombre), nombre: g.nombre, canciones: g.canciones || [] }));
   const total = grupos.reduce((n,g)=>n+g.canciones.length,0);
-  $('#rep-total').textContent = `${total} canciones para elegir. Filtra por género o busca tu favorita.`;
+  $('#rep-total').textContent = 'Filtra por género o busca tu favorita.';
   const tabs = [{id:"todos", nombre:"Todo", canciones:{length:total}}, ...grupos];
   crearTabs($('#rep-tabs'), tabs, repActivo, id => { repActivo=id; pintarRep(R); });
   const q = norm($('#buscar').value.trim());
@@ -518,7 +520,7 @@ function pintarRep(R){
     const items = g.canciones.map((c,i)=>({c,n:i+1})).filter(x => !q || norm(x.c).includes(q)).sort((a,b) => alfabetico(a.c, b.c));
     if(!items.length && !document.body.classList.contains('editando')) continue;
     hallados += items.length || 1;
-    html += `<div class="rep-grupo" data-g="${g.gi}"><div class="rep-head"><h3>${esc(g.nombre)}</h3><span>${items.length} ${items.length===1?'CANCIÓN':'CANCIONES'}</span></div>
+    html += `<div class="rep-grupo" data-g="${g.gi}"><div class="rep-head"><h3>${esc(g.nombre)}</h3></div>
       <ol class="canciones">${items.map(x=>`<li data-i="${x.n-1}"><span class="nombre">${esc(x.c)}</span></li>`).join('')}</ol></div>`;
   }
   $('#rep-lista').innerHTML = hallados ? html

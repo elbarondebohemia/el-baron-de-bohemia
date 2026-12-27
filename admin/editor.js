@@ -42,6 +42,18 @@ estilo.textContent = `
   .ed-sobre.abajo{left:50%;bottom:14px;transform:translateX(-50%)}
   .ed-acciones{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
   .ed-acciones select{font:15px var(--serif);background:#1a140e;color:var(--oro-claro);border:1px solid var(--oro-osc);border-radius:999px;padding:5px 10px;min-height:32px}
+  /* que las opciones de los menús se lean bien (fondo oscuro, letra clara) */
+  body.editando select option{background:#1a140e;color:#f3e3b8;font-size:17px}
+  /* ventana para agregar canciones */
+  .ed-modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+  .ed-caja{background:#15100b;border:1px solid var(--oro-osc);border-radius:10px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px 22px 18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .ed-caja h3{font:400 italic 28px var(--serif);color:var(--oro-claro);margin-bottom:14px}
+  .ed-caja label{display:block;font:600 14px var(--serif-cap);letter-spacing:1.5px;color:var(--oro);margin:14px 0 6px}
+  .ed-caja select,.ed-caja input{width:100%;font:19px var(--serif);background:#0b0907;color:#f3e3b8;border:1px solid var(--oro-osc);border-radius:8px;padding:10px 12px;min-height:46px}
+  .ed-caja select:focus,.ed-caja input:focus{outline:2px solid var(--oro);outline-offset:1px}
+  .ed-caja .ed-fila{margin-bottom:8px}
+  .ed-caja .ed-fila small{display:block;color:var(--tenue);font-size:13px;margin-top:3px;word-break:break-all}
+  .ed-caja .ed-pie{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
   .ed-nueva{border:2px dashed var(--oro-osc)!important;display:grid;place-items:center;min-height:220px;cursor:pointer;
     color:var(--oro-claro);font:italic 22px var(--serif);text-align:center;padding:20px;background:rgba(212,169,79,.04)!important}
   .ed-nueva:hover{border-color:var(--oro)!important;background:rgba(212,169,79,.09)!important}
@@ -229,6 +241,46 @@ function repintarSitio(){ BB.pintarSitio(S); decorarSitio(); previsualizar(); }
 
 /* ================= MULTIMEDIA (multimedia.json) ================= */
 const seccionActiva = () => $('#media-tabs .tab[aria-selected="true"]')?.dataset.id || 'canciones';
+const generosDe = lista => [...new Set([...GENEROS, ...lista.map(x => x.genero).filter(Boolean)])];
+const nombreBonito = f => { const t = limpiarNombre(f.name).toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
+
+/* ventana para elegir el género y revisar el nombre de las canciones nuevas;
+   devuelve { genero, canciones:[{archivo, titulo}] } o null si se cancela */
+function ventanaCanciones(archivos, generos, sugerido){
+  return new Promise(ok => {
+    const m = Object.assign(document.createElement('div'), { className: 'ed-modal' });
+    m.innerHTML = `<div class="ed-caja" role="dialog" aria-modal="true" aria-label="Agregar canciones">
+      <h3>${archivos.length === 1 ? 'Agregar canción' : `Agregar ${archivos.length} canciones`}</h3>
+      <label for="ed-genero-nuevo">Género</label>
+      <select id="ed-genero-nuevo">
+        <option value="" disabled ${sugerido ? '' : 'selected'}>Elige el género…</option>
+        ${generos.map(g => `<option ${g === sugerido ? 'selected' : ''}>${BB.esc(g)}</option>`).join('')}
+        <option value="__otro">+ Otro género…</option>
+      </select>
+      <label>${archivos.length === 1 ? 'Nombre de la canción' : 'Nombre de cada canción'}</label>
+      ${archivos.map((f, k) => `<div class="ed-fila"><input data-k="${k}" value="${BB.esc(nombreBonito(f))}"><small>${BB.esc(f.name)}</small></div>`).join('')}
+      <div class="ed-pie"></div></div>`;
+    const sel = m.querySelector('select'), pie = m.querySelector('.ed-pie');
+    const cerrar = v => { m.remove(); document.removeEventListener('keydown', esc); ok(v); };
+    const esc = e => { if(e.key === 'Escape') cerrar(null); };
+    sel.onchange = () => {
+      if(sel.value !== '__otro') return;
+      const n = (prompt('Nombre del nuevo género:') || '').trim();
+      if(!n){ sel.selectedIndex = 0; return; }
+      const o = new Option(n, n, true, true); sel.insertBefore(o, sel.lastElementChild);
+    };
+    pie.appendChild(boton('Cancelar', () => cerrar(null)));
+    pie.appendChild(boton('Agregar', () => {
+      if(!sel.value || sel.value === '__otro'){ aviso('Elige el género de la canción.'); sel.focus(); return; }
+      cerrar({ genero: sel.value, canciones: archivos.map((archivo, k) => ({ archivo,
+        titulo: m.querySelector(`input[data-k="${k}"]`).value.trim() || nombreBonito(archivo) })) });
+    }, 'prim'));
+    m.addEventListener('click', e => { if(e.target === m) cerrar(null); });
+    document.addEventListener('keydown', esc);
+    document.body.appendChild(m);
+    (sugerido ? m.querySelector('input') : sel).focus();
+  });
+}
 const generoActivo = () => { const g = $('#media-panel .chip[aria-pressed="true"]')?.dataset.g; return g && g !== 'Todas' ? g : ''; };
 function repintarMedia(){ BB.pintarMedia(M); }
 
@@ -245,7 +297,7 @@ function decorarMedia(){
     const acc = Object.assign(document.createElement('div'), { className: 'ed-acciones' });
     if(esAudio){
       const sel = document.createElement('select');
-      sel.innerHTML = [...new Set([...GENEROS, ...lista.map(x => x.genero).filter(Boolean)])]
+      sel.innerHTML = generosDe(lista)
         .map(g => `<option${g === it.genero ? ' selected' : ''}>${BB.esc(g)}</option>`).join('');
       sel.onchange = () => { it.genero = sel.value; marcar('multimedia'); };
       sel.title = 'Género';
@@ -281,13 +333,17 @@ function decorarMedia(){
     nueva.onclick = async () => {
       if(esAudio){
         const archivos = await elegirArchivo('audio/*', true); if(!archivos.length) return;
-        const genero = generoActivo() || prompt('¿De qué género son? (Boleros, Valses y pasillos, Música colombiana, Baladas, Tangos, Rancheras)', 'Boleros') || '';
-        for(const f of archivos){
-          const ruta = await prepararSubida(f, 'canciones'); if(!ruta) continue;
-          const t = limpiarNombre(f.name).toLowerCase();
-          lista.push({ titulo: t.charAt(0).toUpperCase() + t.slice(1), genero, detalle: genero.replace(/s$/, ''), audio: ruta, portada: '' });
+        const datos = await ventanaCanciones(archivos, generosDe(lista), generoActivo());
+        if(!datos) return;
+        let n = 0;
+        for(const { archivo, titulo } of datos.canciones){
+          const ruta = await prepararSubida(archivo, 'canciones'); if(!ruta) continue;
+          lista.push({ titulo, genero: datos.genero, detalle: datos.genero.replace(/s$/, ''), audio: ruta, portada: '' });
+          n++;
         }
-        aviso(`${archivos.length} canción(es) agregada(s) al final de la lista. Revisa su nombre y ponles carátula.`);
+        if(!n) return;
+        lista.sort((a, b) => BB.alfabetico(a.titulo, b.titulo));
+        aviso(`${n === 1 ? 'Se agregó 1 canción' : `Se agregaron ${n} canciones`} en "${datos.genero}", en orden alfabético. Recuerda presionar "Guardar cambios".`, 7000);
       } else {
         const enlace = prompt('Pega el enlace del video (YouTube, Facebook, Instagram…):'); if(!enlace) return;
         const titulo = prompt('Nombre del video:', '') || 'Video';
@@ -372,7 +428,7 @@ const limpiar = {
     if(s.baron?.parrafos) s.baron.parrafos = s.baron.parrafos.filter(Boolean);
     return s;
   },
-  multimedia: () => M,
+  multimedia: () => ({ ...M, canciones: [...(M.canciones || [])].sort((a, b) => BB.alfabetico(a.titulo, b.titulo)) }),
   repertorio: () => ({ ...R, generos: R.generos.map(g => ({ ...g, canciones: g.canciones.map(c => c.trim()).filter(Boolean).sort(BB.alfabetico) })) }),
 };
 function archivosParaGuardar(){
