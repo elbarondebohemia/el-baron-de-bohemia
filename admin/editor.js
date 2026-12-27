@@ -25,6 +25,8 @@ estilo.textContent = `
   .editando [contenteditable]:hover{outline-color:var(--oro)}
   .editando [contenteditable]:focus{outline:2px solid var(--oro);background:rgba(212,169,79,.07)}
   .editando [contenteditable]:empty::before{content:"(escribe aquí)";opacity:.4;font-style:italic}
+  .editando .desplegable .texto[contenteditable]:empty::before{content:attr(data-vacio)}
+  .editando .desplegable .texto{min-height:3em;margin:0 16px 14px;padding:6px 8px}
   .ed-barra{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1000;display:flex;flex-wrap:wrap;gap:8px;
     align-items:center;justify-content:center;background:rgba(14,11,8,.97);border:1px solid var(--oro-osc);border-radius:22px;
     padding:8px 10px 8px 16px;box-shadow:0 12px 34px rgba(0,0,0,.65);color:var(--crema);font-family:var(--serif);
@@ -293,6 +295,12 @@ function decorarMedia(){
     const it = lista[+i]; if(!it) return;
     editable($('h4', card), v => { it.titulo = v; marcar('multimedia'); });
     editable($('.info p', card), v => { it.detalle = v; marcar('multimedia'); });
+    /* desplegables: Enter hace un salto de línea (útil para la letra) */
+    $$('.desplegable', card).forEach(d => {
+      const campo = d.dataset.campo, txt = $('.texto', d);
+      editable(txt, v => { it[campo] = v; marcar('multimedia'); }, { enter: () => { document.execCommand('insertLineBreak'); it[campo] = texto(txt); marcar('multimedia'); } });
+      txt.dataset.vacio = campo === 'letra' ? '(escribe o pega aquí la letra)' : '(escribe aquí la historia de esta canción)';
+    });
     if(Object.keys(it).some(k => vista.has(it[k]))) card.classList.add('ed-pendiente');
     const acc = Object.assign(document.createElement('div'), { className: 'ed-acciones' });
     if(esAudio){
@@ -540,7 +548,8 @@ function barra(){
 }
 window.addEventListener('beforeunload', e => { if(cuenta()){ e.preventDefault(); e.returnValue = ''; } });
 
-decorarSitio(); decorarMedia(); decorarRep(); barra();
+/* se vuelve a pintar Multimedia para que aparezcan los desplegables vacíos (historia, letra) */
+decorarSitio(); repintarMedia(); decorarRep(); barra();
 aviso(LOCAL ? 'Modo edición (prueba local): los cambios se guardan en esta computadora.'
             : 'Modo edición: toca cualquier texto, foto o canción para cambiarlo. Al terminar presiona "Guardar cambios".', 6000);
 })();

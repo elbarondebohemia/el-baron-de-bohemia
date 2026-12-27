@@ -106,6 +106,8 @@ collections:
               - { label: "Detalle (ej. Bolero · estilo Julio Jaramillo)", name: detalle, widget: string, required: false }
               - { label: "Archivo de audio (mp3)", name: audio, widget: file, required: false }
               - { label: "Carátula", name: portada, widget: image, required: false }
+              - { label: "Historia detrás de esta canción", name: historia, widget: text, required: false }
+              - { label: "Letra", name: letra, widget: text, required: false }
           - label: "Videoclips"
             name: videoclips
             widget: list
