@@ -152,9 +152,11 @@
     {
       "titulo": "Caballo viejo",
       "genero": "Música colombiana",
-      "detalle": "Llanera",
+      "detalle": "Pasaje Llanero - Estilo Simón Díaz",
       "audio": "media/uploads/canciones/caballo-viejo.mp3",
-      "portada": "media/uploads/caratulas/caratula-caballo-viejo-mxjgxgt4.jpg"
+      "portada": "media/uploads/caratulas/caratula-caballo-viejo-mxjgxgt4.jpg",
+      "historia": "Fue escrita y compuesta en 1980 por el cantautor venezolano Simón Díaz• Durante un viaje a San Fernando de Apure para grabar un programa de televisión, Simón Díaz, quien entonces tenía alrededor de 51 años quedó cautivado por Maigualida Varela, una joven cantante de 19 años que participaba en la jornada.\n• En la reunión nocturna posterior al rodaje, Simón comenzó a recitarle versos galantes a la joven sin saber que ella estaba acompañada. De inmediato, un muchacho llanero se levantó a responderle, iniciando un contrapunteo (duelo de coplas improvisadas) que duró más de una hora.\n• En medio de la improvisación, el joven retador le recordó a Simón la diferencia de edad con la muchacha.\nPoco después, el maestro descubrió que aquel coplero era precisamente el novio de Maigualida.\n• Simón Díaz Impactado por la intensidad del duelo poético y la sabiduría popular de los versos intercambiados, se sentó a la mañana siguiente y escribió la letra y la música casi de un tirón, transformando su experiencia en una metáfora universal sobre el amor tardío.",
+      "letra": "Cuando el amor llega así de esta maneraUno no se da ni cuenta\nEl carutal reverdece, y el guamachito florece\nY la soga se revienta\nBiss\n\nCaballo le dan sabana\nporque está viejo y cansa'o\nPero no se dan de cuenta que un corazón amarra'o\nCuando le sueltan la rienda\nEs caballo desboca'o\n\nY si una potra alazana\nCaballo viejo se encuentra\nEl pecho se le desgrana\nNo le hace caso a falseta\nY no le obedece a freno\nNi lo para falsa rienda.\n\nCuando el amor llega así de esta manera\nUno no tiene la culpa\nQuererse no tiene horario\nNi fecha en el calendario\nCuando las ganas se juntan\nBiss\n\nCaballo le dan sabana\nY tiene el tiempo conta'o\nY se va por la mañana con su pasito apura'o\nA verse con su potranca\nQue lo tiene embarbasca'o\n\nEl potro da tiempo al tiempo\nporque le sobra la edad\nCaballo viejo no puede\nperder la flor que le dan\nporque después de esta vida\nno hay otra oportunidad."
     },
     {
       "titulo": "Calabozo de mis penas",
