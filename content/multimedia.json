@@ -3,9 +3,10 @@
     {
       "titulo": "A quién engañas abuelo",
       "genero": "Música colombiana",
-      "detalle": "Música colombiana",
+      "detalle": "Bambuco - Estilo Silva y Villalba",
       "audio": "media/uploads/canciones/a-quien-enganas-abuelo.mp3",
-      "portada": "media/uploads/caratulas/a-quien-enganas-abuelo.jpg"
+      "portada": "media/uploads/caratulas/a-quien-enganas-abuelo.jpg",
+      "historia": "Este Bambuco fue compuesto en la década de 1970 por el cantautor nortesantandereano Arnulfo Briceño.El compositor, vivió en carne propia el desplazamiento forzado que sufrió su familia en el año 1938.\nEntre 1940 y 1950 el enfrentamiento sangriento entre campesinos liberales y conservadores dividió familias, enfrentó a vecinos y dejó miles de muertos, miles de viudas, miles de huérfanos, como también miles de tierras abandonadas.\nLos políticos de turno, de ambos bandos, fueron los causantes de esa triste época. La época de la más elevada ignorancia Colombiana."
     },
     {
       "titulo": "Al final del verano",
