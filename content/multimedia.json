@@ -17,13 +17,6 @@
       "portada": ""
     },
     {
-      "titulo": "Amada mía",
-      "genero": "Boleros",
-      "detalle": "Bolero · Estilo Olimpo Cárdenas",
-      "audio": "media/uploads/canciones/amada-mia.mp3",
-      "portada": "media/uploads/caratulas/amada-mia.jpg"
-    },
-    {
       "titulo": "Amémonos",
       "genero": "Valses y pasillos",
       "detalle": "Vals",
@@ -102,13 +95,6 @@
     },
     {
       "titulo": "Aunque me duela el alma",
-      "genero": "Boleros",
-      "detalle": "Bolero · Estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/aunque-me-duela-el-alma.mp3",
-      "portada": "media/uploads/caratulas/caratula-aunque-me-duela-el-alma-my3jitlg.png"
-    },
-    {
-      "titulo": "Aunque me duela el alma",
       "genero": "Rancheras",
       "detalle": "Ranchera",
       "audio": "media/uploads/canciones/aunque-me-duela-el-alma-ranchera.mp3",
@@ -157,13 +143,6 @@
       "portada": "media/uploads/caratulas/caratula-caballo-viejo-mxjgxgt4.jpg",
       "historia": "Fue escrita y compuesta en 1980 por el cantautor venezolano Simón Díaz• Durante un viaje a San Fernando de Apure para grabar un programa de televisión, Simón Díaz, quien entonces tenía alrededor de 51 años quedó cautivado por Maigualida Varela, una joven cantante de 19 años que participaba en la jornada.\n• En la reunión nocturna posterior al rodaje, Simón comenzó a recitarle versos galantes a la joven sin saber que ella estaba acompañada. De inmediato, un muchacho llanero se levantó a responderle, iniciando un contrapunteo (duelo de coplas improvisadas) que duró más de una hora.\n• En medio de la improvisación, el joven retador le recordó a Simón la diferencia de edad con la muchacha.\nPoco después, el maestro descubrió que aquel coplero era precisamente el novio de Maigualida.\n• Simón Díaz Impactado por la intensidad del duelo poético y la sabiduría popular de los versos intercambiados, se sentó a la mañana siguiente y escribió la letra y la música casi de un tirón, transformando su experiencia en una metáfora universal sobre el amor tardío.",
       "letra": "Cuando el amor llega así de esta maneraUno no se da ni cuenta\nEl carutal reverdece, y el guamachito florece\nY la soga se revienta\nBiss\n\nCaballo le dan sabana\nporque está viejo y cansa'o\nPero no se dan de cuenta que un corazón amarra'o\nCuando le sueltan la rienda\nEs caballo desboca'o\n\nY si una potra alazana\nCaballo viejo se encuentra\nEl pecho se le desgrana\nNo le hace caso a falseta\nY no le obedece a freno\nNi lo para falsa rienda.\n\nCuando el amor llega así de esta manera\nUno no tiene la culpa\nQuererse no tiene horario\nNi fecha en el calendario\nCuando las ganas se juntan\nBiss\n\nCaballo le dan sabana\nY tiene el tiempo conta'o\nY se va por la mañana con su pasito apura'o\nA verse con su potranca\nQue lo tiene embarbasca'o\n\nEl potro da tiempo al tiempo\nporque le sobra la edad\nCaballo viejo no puede\nperder la flor que le dan\nporque después de esta vida\nno hay otra oportunidad."
-    },
-    {
-      "titulo": "Calabozo de mis penas",
-      "genero": "Boleros",
-      "detalle": "Bolero · Estilo Olimpo Cárdenas",
-      "audio": "media/uploads/canciones/calabozo-de-mis-penas.mp3",
-      "portada": "media/uploads/caratulas/calabozo-de-mis-penas.jpg"
     },
     {
       "titulo": "Cantares",
@@ -220,13 +199,6 @@
       "detalle": "Bolero - Estilo Segundo Rosero",
       "audio": "media/uploads/canciones/como-voy-a-olvidarte.mp3",
       "portada": "media/uploads/caratulas/como-voy-a-olvidarte.jpg"
-    },
-    {
-      "titulo": "Compañera mía",
-      "genero": "Boleros",
-      "detalle": "Bolero · Estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/companera-mia.mp3",
-      "portada": "media/uploads/caratulas/caratula-companera-mia-my3k649k.png"
     },
     {
       "titulo": "Compraré",
@@ -397,13 +369,6 @@
       "portada": ""
     },
     {
-      "titulo": "El aguacate",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/el-aguacate.mp3",
-      "portada": ""
-    },
-    {
       "titulo": "El amor",
       "genero": "Baladas",
       "detalle": "Balada",
@@ -488,13 +453,6 @@
       "portada": ""
     },
     {
-      "titulo": "En ese más allá",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/en-ese-mas-alla.mp3",
-      "portada": ""
-    },
-    {
       "titulo": "Esa triste guitarra",
       "genero": "Baladas",
       "detalle": "Balada",
@@ -535,13 +493,6 @@
       "detalle": "Bolero - Estilo - Carlos Arturo",
       "audio": "media/uploads/canciones/evocacion-my511cpz.mp3",
       "portada": "media/uploads/caratulas/caratula-evocacion-my3oa7b2.png"
-    },
-    {
-      "titulo": "Fe verdadera",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/fe-verdadera.mp3",
-      "portada": ""
     },
     {
       "titulo": "Flor de bulevar",
@@ -719,25 +670,11 @@
       "portada": ""
     },
     {
-      "titulo": "Los versos a mi madre",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/los-versos-a-mi-madre.mp3",
-      "portada": ""
-    },
-    {
       "titulo": "Lucerito de plata",
       "genero": "Boleros",
       "detalle": "Bolero",
       "audio": "media/uploads/canciones/lucerito-de-plata.mp3",
       "portada": "media/uploads/caratulas/lucerito-de-plata.jpg"
-    },
-    {
-      "titulo": "Madrecita ideal",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/madrecita-ideal.mp3",
-      "portada": ""
     },
     {
       "titulo": "Madrigal",
@@ -759,13 +696,6 @@
       "detalle": "Balada",
       "audio": "media/uploads/canciones/me-olvide-de-vivir.mp3",
       "portada": ""
-    },
-    {
-      "titulo": "Me tomas y me dejas",
-      "genero": "Boleros",
-      "detalle": "Música popular",
-      "audio": "media/uploads/canciones/me-tomas-y-me-dejas.mp3",
-      "portada": "media/uploads/caratulas/me-tomas-y-me-dejas.jpg"
     },
     {
       "titulo": "Me voy a quitar de en medio",
@@ -922,25 +852,11 @@
       "portada": ""
     },
     {
-      "titulo": "Para qué se quiere",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/para-que-se-quiere.mp3",
-      "portada": ""
-    },
-    {
       "titulo": "Percal",
       "genero": "Tangos",
       "detalle": "Tango",
       "audio": "media/uploads/canciones/percal.mp3",
       "portada": "media/uploads/caratulas/percal.jpg"
-    },
-    {
-      "titulo": "Perdón por adorarte",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/perdon-por-adorarte.mp3",
-      "portada": "media/uploads/caratulas/perdon-por-adorarte.jpg"
     },
     {
       "titulo": "Piel canela",
@@ -955,13 +871,6 @@
       "detalle": "Balada",
       "audio": "media/uploads/canciones/pobre-diablo.mp3",
       "portada": ""
-    },
-    {
-      "titulo": "Pobre novia",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/pobre-novia.mp3",
-      "portada": "media/uploads/caratulas/pobre-novia.jpg"
     },
     {
       "titulo": "Por dos caminos",
@@ -1055,13 +964,6 @@
       "portada": "media/uploads/caratulas/remembranza.jpg"
     },
     {
-      "titulo": "Reminiscencias",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/reminiscencias.mp3",
-      "portada": ""
-    },
-    {
       "titulo": "Rencor",
       "genero": "Valses y pasillos",
       "detalle": "Estilo Los Visconti",
@@ -1101,13 +1003,6 @@
       "genero": "Rancheras",
       "detalle": "Ranchera",
       "audio": "media/uploads/canciones/se-me-olvido-otra-vez.mp3",
-      "portada": ""
-    },
-    {
-      "titulo": "Sé que me matas",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/se-que-me-matas.mp3",
       "portada": ""
     },
     {
@@ -1169,7 +1064,7 @@
     {
       "titulo": "Sin ti",
       "genero": "Boleros",
-      "detalle": "Bolero",
+      "detalle": "Bolero - Estilo Los Panchos",
       "audio": "media/uploads/canciones/sin-ti.mp3",
       "portada": "media/uploads/caratulas/sin-ti.jpg"
     },
@@ -1200,13 +1095,6 @@
       "detalle": "Tango",
       "audio": "media/uploads/canciones/soledad.mp3",
       "portada": "media/uploads/caratulas/soledad.jpg"
-    },
-    {
-      "titulo": "Sombras",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/sombras.mp3",
-      "portada": "media/uploads/caratulas/sombras.jpg"
     },
     {
       "titulo": "Soy colombiano",
@@ -1244,13 +1132,6 @@
       "portada": "media/uploads/caratulas/te-amare-toda-la-vida.jpg"
     },
     {
-      "titulo": "Te esperaré",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/te-esperare.mp3",
-      "portada": ""
-    },
-    {
       "titulo": "Tentación",
       "genero": "Baladas",
       "detalle": "Balada",
@@ -1286,13 +1167,6 @@
       "portada": ""
     },
     {
-      "titulo": "Tu duda y la mía",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Olimpo Cárdenas",
-      "audio": "media/uploads/canciones/tu-duda-y-la-mia.mp3",
-      "portada": ""
-    },
-    {
       "titulo": "Tu espalda",
       "genero": "Baladas",
       "detalle": "Balada",
@@ -1318,13 +1192,6 @@
       "genero": "Tangos",
       "detalle": "Tango",
       "audio": "media/uploads/canciones/vendras-alguna-vez.mp3",
-      "portada": ""
-    },
-    {
-      "titulo": "Vete, aléjate de mí",
-      "genero": "Boleros",
-      "detalle": "Bolero · estilo Julio Jaramillo",
-      "audio": "media/uploads/canciones/vete-alejate-de-mi.mp3",
       "portada": ""
     },
     {
